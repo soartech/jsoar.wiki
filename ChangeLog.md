@@ -158,7 +158,7 @@
 ### 0.5.0 (released Dec. 12, 2008)
 
 - Very basic implementation of print command. Options must come first, i.e. "print -d 5 s1" rather than "print s1 -d 5"
-- Implemented [[Java Rhs Function]]
+- Implemented [Java Rhs Function](JavaRhsFunction)
 - Implemented **tcl** RHS function
 - Implemented **deep-copy** RHS function
 - Added APIs to allows RHS functions to create working memory structures, not just return a value
