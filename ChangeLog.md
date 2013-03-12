@@ -1,13 +1,13 @@
 ### 0.12.0 (released 6/16/2011)
 
-- Upgrade CSoar support in SoarUnit to 9.3.1
-- Various SoarUnit fixes
+- Upgrade CSoar support in [[SoarUnit]] to 9.3.1
+- Various [[SoarUnit]] fixes
 - Ported various bug fixes from CSoar
 
 ### 0.11.0 (released 9/13/2010)
 
-- Introduced [a framework for embedding I/O scripts directly in Soar source files.
-- Introduced ae5179e096566c937dc002b39774f42b, a unit testing framework for Soar. It works with both JSoar and CSoar 9.3.0.
+- Introduced [[JSoarScripting]] a framework for embedding I/O scripts directly in Soar source files.
+- Introduced [[SoarUnit]], a unit testing framework for Soar. It works with both JSoar and CSoar 9.3.0.
 - Converted integers and identifier counts to 64-bit values
 - Implemented *pwatch* command
 - Implemented *pbreak* command. Dynamically set match-time interrupts on productions. Same as `:interrupt`, but there's no need to modify the code.
@@ -19,14 +19,15 @@
 - Add option to limit trace output in debugger.
 - In debugger, pasting to trace window executes commands from clipboard.
 - In debugger, double-click identifiers in debugger trace window to print/drill-down
-- In debugger, replace [https://flexdock.dev.java.net/ FlexDock](JSoarScripting],) with [DockingFrames](http://dock.javaforge.com/)
+- In debugger, replace [FlexDock](https://flexdock.dev.java.net/) with [DockingFrames](http://dock.javaforge.com/)
 - General debugger cleanup
 - Support for partial command matches
 - Switched logging from commons-logging to slf4j.
 
 ### 0.10.0 (released 7/15/2010)
 
-- Ported CSoar 9.3.0's (actually slightly newer, but functionally equivalent) implementation of semantic memory. See [- Updated JSoar's reinforcement learning implementation to match that of CSoar 9.3.0
+- Ported CSoar 9.3.0's (actually slightly newer, but functionally equivalent) implementation of semantic memory. See [[JSoarSemanticMemory]]
+- Updated JSoar's reinforcement learning implementation to match that of CSoar 9.3.0
 - Implemented `org.jsoar.kernel.rete.SimpleMatcher` which allows the Soar rete to be used independently of the rest of Soar. We use this to simplify testing of Soar features like GDS.
 - Nearly complete implementation of the print command. Only `--varprint` is missing.
 - Numerous new functional/spec tests for kernel (impasses, initial state, gds, etc)
@@ -61,7 +62,7 @@
 
 ### 0.9.0 (released 10/30/2009)
 
-- Added [JSoarLegilimens]
+- Added [[JSoarLegilimens]]
 - Fixed waitsnc with no args
 - Fixed some threading issues where `wait` RHS function would spuriously wake up even though no new input was available (r542)
 - Fixed attribute handling in preferences command (r539)
@@ -158,7 +159,7 @@
 ### 0.5.0 (released Dec. 12, 2008)
 
 - Very basic implementation of print command. Options must come first, i.e. "print -d 5 s1" rather than "print s1 -d 5"
-- Implemented [Java Rhs Function](JavaRhsFunction)
+- Implemented [[JavaRhsFunction]]
 - Implemented **tcl** RHS function
 - Implemented **deep-copy** RHS function
 - Added APIs to allows RHS functions to create working memory structures, not just return a value
