@@ -1,14 +1,16 @@
 # Introduction
 
-The instructions here are only if you're interested in checking out JSoar and building it from source, or contributing to the JSoar source code. To use JSoar in a project, just grab the jars from a release and see [# Software Requirements
+The instructions here are only if you're interested in checking out JSoar and building it from source, or contributing to the JSoar source code. To use JSoar in a project, just grab the jars from a release and see [[JSoarUsersGuide]]
+
+# Software Requirements
 
 JSoar has the following software requirements:
 
-- Java 1.6 - jsoar [Java16FeaturesUsedByJSoar uses features from Java 1.6](JSoarUsersGuide]). If this is not an option, contact jsoar-dev@googlegroups.com and we'll see what we can do.
+- Java 1.6 - jsoar [uses features from Java 1.6](Java16FeaturesUsedByJSoar). If this is not an option, contact jsoar-dev@googlegroups.com and we'll see what we can do.
 
 # Coding Conventions
 
-The coding conventions for the JSoar codebase are stored as Eclipse formatter rules in **[jsoar/eclipse-formatter.xml](https://jsoar.googlecode.com/git/eclipse-formatter.xml)**. 
+The coding conventions for the JSoar codebase are stored as Eclipse formatter rules in **[jsoar/eclipse-formatter.xml](https://github.com/soartech/jsoar/blob/master/eclipse-formatter.xml)**. 
 
 To import into Eclipse:
 
@@ -27,10 +29,10 @@ Otherwise, basic rules are:
 
 JSoar has been developed in Eclipse so the easiest way to get started modifying the code is with Eclipse.  You have two options for checking out the code. 
 
-**Option 1 (somewhat recommended, but YMMV):** The first option is with the !EGit Eclipse Team provider for the Git version control system [([http://download.eclipse.org/egit/updates](http://www.eclipse.org/egit/])). This method is highly recommended. Once !EGit is installed:
+**Option 1 (somewhat recommended, but YMMV):** The first option is with the !EGit Eclipse Team provider for the Git version control system http://download.eclipse.org/egit/updates (http://www.eclipse.org/egit/). This method is highly recommended. Once !EGit is installed:
 
 - File -> Import ... -> Git -> Projects from Git -> Clone...
-- URI: https://code.google.com/p/jsoar/
+- URI: https://github.com/soartech/jsoar
 
 Follow the wizard (accept default options), checking out all projects in the workspace. Note that, by default, EGit puts the repository in a folder dictated by Team -> Git -> Default Repository Folder. They do not recommend cloning projects in to the workspace.
 
