@@ -46,7 +46,7 @@
 - Generalized WmeFactory interface used by both RHS functions and input producers
 - Performance and memory usage improvements by optimizing MatchSetChange and Slot linked lists.
 - Improved, color coded partial match view in debugger.
-- Port of [http://code.google.com/p/soar/source/browse/tags/Soar-Suite-9.3.0/Soar2Soar soar2soar](JSoarSemanticMemory].) to JSoar.
+- Port of [soar2soar](http://code.google.com/p/soar/source/browse/tags/Soar-Suite-9.3.0/Soar2Soar) to JSoar.
 - Finer-grained control of GDS WME removal messages
 - Removed a number of Soar 7 remnants (preference phase, wm phase, etc)
 - Upgraded/switched from now-defunct Google Collections Library to [Google Guava](http://code.google.com/p/guava-libraries/) libraries
