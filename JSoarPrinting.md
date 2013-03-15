@@ -1,18 +1,14 @@
 See also:
-- [JSoarUsersGuide]
+- [[JSoarUsersGuide]]
 
 # Introduction
 
-The agent trace/printing system in JSoar is significantly different (not
-necessaryily better) from SML. In SML, anything the agent (or the kernel)
-writes out triggers a print callback. In JSoar, you register a 
-[http://java.sun.com/javase/6/docs/api/java/io/Writer.html java.io.Writer](JSoarUsersGuide])
-with the agent's [Printer](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Printer.java).
+The agent trace/printing system in JSoar is significantly different (not necessarily better) from SML. In SML, anything the agent (or the kernel) writes out triggers a print callback. In JSoar, you register a 
+[java.io.Writer](http://java.sun.com/javase/6/docs/api/java/io/Writer.html) with the agent's [Printer](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Printer.java).
 
 # Printer
 
-The printer [Printer](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Printer.java) is accessible
-through the `Agent.getPrinter()` (or `ThreadedAgent.getPrinter()`) method. Though it's usually used internally by the agent to print information to the debugger trace, you can use it as well to print your own messages to the trace. It supported the usual printf formatting:
+The printer [Printer](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Printer.java) is accessible through the `Agent.getPrinter()` (or `ThreadedAgent.getPrinter()`) method. Though it's usually used internally by the agent to print information to the debugger trace, you can use it as well to print your own messages to the trace. It supported the usual printf formatting:
 
     agent.getPrinter().startNewLine().spaces(10).print("Hello, %s", "World");
 
@@ -52,14 +48,13 @@ to go to the new writer until it is popped:
     // Do something with the captured output...
     System.out.println("Agent said: " + temp);
 
-**By default, no persistent or stack writers are installed on new agents
-so you won't see any output**
+**By default, no persistent or stack writers are installed on new agents so you won't see any output**
 
-*The printer is buffered so it may be necessary to call `agent.getPrinter().flush()` to force output to writers.
+**The printer is buffered so it may be necessary to call `agent.getPrinter().flush()` to force output to writers.**
 
 # Trace
 
-The agent [Trace](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Trace.java) is a facade around the
+The agent [Trace](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Trace.java) is a facade around the
 `Printer` which implements the trace output control settings associated
 with the [watch](http://code.google.com/p/soar/wiki/CommandLineInterface#watch) command. The trace defines a number of output categories which can be controller with the `Trace.setEnabled()` method. 
 
