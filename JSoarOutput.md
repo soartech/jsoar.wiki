@@ -50,5 +50,5 @@ That's it. Some other random facts:
 - Beans can consist of primitive types, arrays, or other beans. Cycles and shared structure are supported.
 - A bean must have a public, no-arg constructor.
 - A bean property must either be public, or provide a setter method.
-- !SoarBeans makes an effort to autoconvert, e.g. int to string, etc.
+- SoarBeans makes an effort to autoconvert, e.g. int to string, etc.
 - Simple name conversion is supported, e.g. `my-name` in Soar, becomes `myName` in Java.
