@@ -1,7 +1,7 @@
-See also [JSoarEvents], [JSoarOutput]
+See also [[JSoarEvents]], [[JSoarOutput]]
 # Introduction
 
-- Register for `OutputEvent` (see also [JSoarEvents])
+- Register for `OutputEvent` (see also [[JSoarEvents]])
 - When the event fires, get output commands from `InputOutput.getPendingCommands()` (or handle WME changes in `OutputEvent` directly)
 - Use `Wmes.matcher()` to extract data from the output command working memory structures.
 
