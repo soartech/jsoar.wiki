@@ -8,7 +8,7 @@ JSoar scripting can be used for many things:
 
 - Implement simple agent environments
 - Quickly implement new RHS functions
-- Generating I/O for SoarUnit tests!
+- Generating I/O for [[SoarUnit]] tests!
 - Implement simple custom user interfaces for agents
 
 # The Script Command
@@ -22,17 +22,13 @@ The first non-option argument is the engine name, typically the name of the lang
 For example
 
     script javascript {
-    
         soar.print("hello, Soar");
-    
     }
 
 Note that the script command can be run interactively in the JSoar debugger.This allows inspection of the environment at runtime. To make this more convenient, default aliases are set up for !JavaScript, Python, and Ruby:
 
     > js soar.print("Hello from JavaScript");
-    
     > py soar.trace("Hello from Python");
-    
     > rb soar.print("Hello from Ruby");
 
 *Note: In Python 2.X, **print** is a keyword so the method has been named **trace** instead.*
@@ -52,9 +48,9 @@ The `--reset` option is useful for files you'll be sourcing multiple times in th
 
 This section describes setup necessary for various scripting engines. The short answer is that any JSR-223 compliant engine can be added to !JSoar's classpath and it will be automatically available.
 
-## !JavaScript
+## JavaScript
 
-!JavaScript support is included with Java 1.6 by default. Thus, no additional setup is necessary to use it.
+JavaScript support is included with Java 1.6 by default. Thus, no additional setup is necessary to use it.
 
 *Note that on Mac OS X, the !JavaScript engine might not be included by default. [This page](http://jmesnil.net/weblog/2008/05/14/how-to-include-javascript-engine-in-apples-java-6-vm) describes the process of installing it on OS X.*
 
@@ -100,17 +96,17 @@ and the output commands are:
         ^from <name-of-jug>
         ^to   <name-of-jug>
 
-## !JavaScript
+## JavaScript
 
-[Here](http://code.google.com/p/jsoar/source/browse/jsoar-demos/demos/scripting/waterjugs-js.soar) is the !JavaScript example.
+[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-js.soar) is the JavaScript example.
 
 ## Python
 
-[Here](http://code.google.com/p/jsoar/source/browse/jsoar-demos/demos/scripting/waterjugs-py.soar) is the Python example.
+[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-py.soar) is the Python example.
 
 ## Ruby
 
-[Here](http://code.google.com/p/jsoar/source/browse/jsoar-demos/demos/scripting/waterjugs-rb.soar) is the Ruby example.
+[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-rb.soar) is the Ruby example.
 
 **Don't forget that you can source these URLs directly in the JSoar debugger!**
 
