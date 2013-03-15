@@ -15,7 +15,6 @@ A listing of all currently installed RHS functions can be seen with the `rhs-fun
 
 There are a number of RHS functions include with JSoar that aren't available in the standard implementation of Soar:
 
-- [[Java Rhs Function|java]] - Call Java code from an agent
 - `(debug)` - Open a debugger for the agent
 - `(wait)` - Cause the agent's thread to sleep until new input is available. Takes an optional millisecond timeout parameter, e.g. `(wait 5000)` would wait 5 seconds and then wake up regardless of whether there is new input available.
 - `(get-url <url>)` - Retrieve the contents of the given URL (a string) and return it as a string. Useful in conjunction with `(from-xml)`.
@@ -31,6 +30,7 @@ There are a number of RHS functions include with JSoar that aren't available in 
 - `(format <format-string> <args...>)` - Equivalent to sprintf in C or String.format in Java.
 
 Here's an example (possibly useless) that reads an RSS feed into working memory using the `get-url` and `from-xml` functions:
+
     sp {get*rss*feed
       (state <s> ^superstate nil)
     -->
@@ -39,20 +39,20 @@ Here's an example (possibly useless) that reads an RSS feed into working memory 
 
 # Creating Your Own RHS Functions
 
-*Note that there are several useful helper routines in the [org.jsoar.kernel.rhs.functions.RhsFunctions](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctions.java) class.*
+*Note that there are several useful helper routines in the [org.jsoar.kernel.rhs.functions.RhsFunctions](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctions.java) class.*
 
-Creating a new RHS function is fairly simple. RHS functions implement the [RhsFunctionHandler](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionHandler.java) interface. Two base implementations of this interface are included with JSoar:
+Creating a new RHS function is fairly simple. RHS functions implement the [RhsFunctionHandler](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionHandler.java) interface. Two base implementations of this interface are included with JSoar:
 
-- [AbstractRhsFunctionHandler](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/AbstractRhsFunctionHandler.java) - Base handler for RHS functions that return a value and are not called in a "standalone" manner.
-- [StandaloneRhsFunctionHandler](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/StandaloneRhsFunctionHandler.java) - Base handler for RHS functions that are meant to be called in a "standalone" manner, i.e. they're return value is not used in constructing WMEs. e.g. `halt`, `interrupt`, etc.
+- [AbstractRhsFunctionHandler](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/AbstractRhsFunctionHandler.java) - Base handler for RHS functions that return a value and are not called in a "standalone" manner.
+- [StandaloneRhsFunctionHandler](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/StandaloneRhsFunctionHandler.java) - Base handler for RHS functions that are meant to be called in a "standalone" manner, i.e. they're return value is not used in constructing WMEs. e.g. `halt`, `interrupt`, etc.
 
 To create you new RHS function, subclass one of these classes, passing the function's name, minimum number of acceptable arguments, and maximum number of acceptable arguments to the superclass constructor. If `min` and `max` are omitted it is assumed the function can take any number of arguments.
 
-Next, implement the `execute` method. This methods takes two arguments, a [RhsFunctionContext](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionContext.java) and a list of arguments as `Symbol`s:
+Next, implement the `execute` method. This methods takes two arguments, a [RhsFunctionContext](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionContext.java) and a list of arguments as `Symbol`s:
 
     public Symbol execute(RhsFunctionContext context, List<Symbol> arguments) 
 
-It must return a new symbol that is the result of the function (standalone functions may return `null`). The [RhsFunctionContext](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionContext.java) object give access to:
+It must return a new symbol that is the result of the function (standalone functions may return `null`). The [RhsFunctionContext](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions/RhsFunctionContext.java) object give access to:
 
 - the `SymbolFactory` which may be used to create new symbols
 - the production that is currently firing, causing the function to execute
@@ -62,4 +62,4 @@ Once your function is implmemented, it must be registered with the agent using t
 
     agent.getRhsFunctions().registerHandler(new MyRhsFunction());
 
-The best way to learn how to implement a RHS function is to look at the source for the existing functions, which can be found in the [org.jsoar.kernel.rhs.functions](http://code.google.com/p/jsoar/source/browse/#hg/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions) package.
+The best way to learn how to implement a RHS function is to look at the source for the existing functions, which can be found in the [org.jsoar.kernel.rhs.functions](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/java/org/jsoar/kernel/rhs/functions) package.
