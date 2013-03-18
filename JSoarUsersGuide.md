@@ -1,12 +1,18 @@
 See also:
 - [Javadoc](http://darevay.com/jsoar/current/docs/jsoar-core/api/)
 - [[Faq]]
-- [- [JSoarScripting](JSoarDebugger])
-- [- [JSoarEvents](JSoarPrinting])
-- [- [JSoarOutput](JSoarInput])
-- [- [JSoarCommands](JSoarRhsFunctions])
-- [- [JSoarLegilimens](JSoarSystemProperties]) - Remote, web-based debugging
-- [_For information about using the JSoar debugger, see [JSoarDebugger](JSoarSemanticMemory])_
+- [[JSoarDebugger]]
+- [[JSoarScripting]]
+- [[JSoarPrinting]]
+- [[JSoarEvents]]
+- [[JSoarInput]]
+- [[JSoarOutput]]
+- [[JSoarRhsFunctions]]
+- [[JSoarCommands]]
+- [[JSoarSystemProperties]]
+- [[JSoarLegilimens]] - Remote, web-based debugging
+- [[JSoarSemanticMemory]]
+_For information about using the JSoar debugger, see [[JSoarDebugger]]_
 
 # Introduction
 
@@ -16,11 +22,11 @@ JSoar is essentially a library for constructing agent-based systems. It includes
 
 JSoar's API is broken up into a number of classes and interfaces. Although this makes testing and extension easier, it can lead to confusion and code that's more verbose than necessary. In the spirit of helper classes like [java.util.Collections](http://java.sun.com/javase/6/docs/api/java/util/Collections.html) and [java.util.Arrays](http://java.sun.com/javase/6/docs/api/java/util/Arrays.html), JSoar provides a number of classes which should almost always be favored over their raw interface counterparts:
 
-- [Wmes](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/memory/Wmes.java) - Methods for searching and filtering WMEs
-- [InputWmes](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/io/InputWmes.java) - Methods for adding and updating input WMEs
-- [Symbols](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/kernel/symbols/Symbols.java) - Methods for converting symbols to and from Java obejcts
-- [SoarCommands](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/util/commands/SoarCommands.java) - Methods for executing interpreter commands like "source"
-- [SoarEvents](http://code.google.com/p/jsoar/source/browse/jsoar-core/src/main/java/org/jsoar/util/events/SoarEvents.java) - Methods for common Soar event handling patterns.
+- [Wmes](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/memory/Wmes.java) - Methods for searching and filtering WMEs
+- [InputWmes](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/io/InputWmes.java) - Methods for adding and updating input WMEs
+- [Symbols](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/symbols/Symbols.java) - Methods for converting symbols to and from Java obejcts
+- [SoarCommands](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/util/commands/SoarCommands.java) - Methods for executing interpreter commands like "source"
+- [SoarEvents](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/util/events/SoarEvents.java) - Methods for common Soar event handling patterns.
 
 # Project Setup
 
@@ -31,7 +37,7 @@ Setting up a JSoar project depends a lot on your environment, build mechanism, a
 - Add `jsoar-core-X.X.X.jar` and `jsoar-debugger-X.X.X.jar` to your project. It's typically best, to put the jars in a `lib` folder in your project and then add them rather than referring to an external copy of JSoar
 - Create a class with a `main` and create an agent as described below.
 
-Additionally, the JSoar distribution comes with "source" jars which include all of JSoar's source code. This is generally useful for both debugging and figuring out what methods do when the !JavaDocs leave something to be desired.
+Additionally, the JSoar distribution comes with "source" jars which include all of JSoar's source code. This is generally useful for both debugging and figuring out what methods do when the JavaDocs leave something to be desired.
 
 If you're not using an IDE, just add the jars above to your build and run classpath (with javac's -cp option) and compile away.
 
@@ -49,15 +55,15 @@ Constructing a new agent in jsoar is very straightforward:
     agent.runForever(); // Call blocks until agent interrupts or halts
     ...
 
-This constructs and initializes a raw Soar agent. The !Agent class includes base functions for running the agent (runFor() and runForever()) as well as interfaces for loading productions, modifying input, etc. The !Agent class makes no assumptions about how the agent will be run and is **not** thread-safe.
+This constructs and initializes a raw Soar agent. The Agent class includes base functions for running the agent (runFor() and runForever()) as well as interfaces for loading productions, modifying input, etc. The Agent class makes no assumptions about how the agent will be run and is **not** thread-safe.
 
 When you're done with the agent, clean it up:
 
     agent.dispose();
 
-# !ThreadedAgent
+# ThreadedAgent
 
-The !ThreadedAgent class is a wrapper around a base !Agent instance which provides some higher-level run control. In particular it creates a new thread for the agent to run in and provides primitives for interacting with the running agent in a thread-safe way:
+The ThreadedAgent class is a wrapper around a base Agent instance which provides some higher-level run control. In particular it creates a new thread for the agent to run in and provides primitives for interacting with the running agent in a thread-safe way:
 
     import org.jsoar.runtime.ThreadedAgent;
     
@@ -82,31 +88,38 @@ Because the agent managed by `ThreadedAgent` is run in its own thread, `Threaded
 note that the `call()` method is called in the agent thread. `execute()` also takes an optional second callable which is always called after the first command is executed. It is also called in the agent's thread. Note that `org.jsoar.runtime.SwingCompletionHandler` can be used in this context to marshal data back from the agent's thread to the Swing UI thread.
 
 When you're done with the threaded agent, clean it up:
+
     threaded.dispose();
 
 # Opening the JSoar Debugger
 
 The JSoar debugger is not displayed by default in a custom project. To open it, you can use the `openDebugger()` (or `openDebuggerAndWait()`) method on your `ThreadedAgent` object (sorry, the debugger only works on `ThreadedAgent`). Alternatively, you can  start your agent running and have it call the `(debug)` RHS function.
 
-# !SoarCommandInterpreter
+# SoarCommandInterpreter
 
 JSoar uses an instance of `org.jsoar.util.commands.SoarCommandInterpreter` to process commands and load files. The interpreter is accessible through the `getInterpreter()` method of the `Agent` or `ThreadedAgent` class. A default interpreter (implemented by `org.jsoar.util.commands.DefaultInterpreter`) is created the first time this method is called. 
 
-JSoar includes an alternate, Tcl-based interpreter if you're so inclined. To enable it, make sure `jsoar-tcl.jar` is on your classpath, and set the `jsoar.agent.interpreter` system property to "tcl". See [# Sourcing Soar Code
+JSoar includes an alternate, Tcl-based interpreter if you're so inclined. To enable it, make sure `jsoar-tcl.jar` is on your classpath, and set the `jsoar.agent.interpreter` system property to "tcl". See [[JSoarSystemProperties]]
+
+# Sourcing Soar Code
 
 The interpreter can source either normal files, or files accessible through a URL:
 
-7f62ca9bf6ff775f45b0df4dace33a61
+    import org.jsoar.util.commands.SoarCommands;
+    ...
+    SoarCommands.source(agent.getInterpreter(), "/path/to/file.soar");
+    ... or ...
+    SoarCommands.source(agent.getInterpreter(), "http://darevay.com/jsoar/waterjugs.soar");
 
 `SoarCommands.source()` is a helper method which automatically determines whether the string (or object) given is a File or URL. Also, keep in mind that Java resources are accessible through a "jar" URL so your source code can be embedded in a jar or just present on the classpath:
 
-81046ddd37d52ed500c4491dd8858d66
+    SoarCommands.source(agent.getInterpreter(), MyClass.getResource("/path/to/resource.soar"));
 
 The source command keeps track of the "current working directory", even with URLs, so code on a web-server, or embedded in a jar can refer to additional files through relative paths.
 
 *Note:* that when using `ThreadedAgent` all interpreter commands should be executed on the agent's thread since they normally manipulate agent state. 
 
-Currently, JSoar includes at least partial implementations of most of the built-in [http://winter.eecs.umich.edu/soarwiki/Soar_Command_Line_Interface Soar commands](JSoarSystemProperties].).
+Currently, JSoar includes at least partial implementations of most of the built-in [Soar commands](https://code.google.com/p/soar/wiki/CommandIndex).
 
 # Agent Properties
 
@@ -118,16 +131,16 @@ Use the `properties` command to get a list of the current values of all agent pr
 
 # JSoar-specific RHS Functions
 
-See [for more info on JSoar-specific RHS functions and creating new RHS functions.
+See [[JSoarRhsFunctions]] for more info on JSoar-specific RHS functions and creating new RHS functions.
 
 # Providing Input to the Agent
 
-See [JSoarInput](JSoarRhsFunctions]) for more info on generating agent input.
+See [[JSoarInput]] for more info on generating agent input.
 
 # Handling Agent Output
 
-See [for more info on handling agent output.
+See [[JSoarOutput]] for more info on handling agent output.
 
 # System Properties
 
-See [JSoarSystemProperties](JSoarOutput]) for info on system properties used to control JSoar.
+See [[JSoarSystemProperties]] for info on system properties used to control JSoar.
