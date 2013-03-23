@@ -38,17 +38,16 @@ Here's the status of the porting of various source files in the kernel proper.
 
 [Soar 9](http://soar.googlecode.com) is a moving target, this table is to help with mapping jSoar revisions to Soar 9 revisions. This information must be assumed to be incomplete. More detailed comments are provided in the commit messages.
 
-<table>
-  <tr><td>**jSoar revisions**</td><td>**Soar 9 revisions**</td><td>**Notes**</td></tr>
-  <tr><td>302</td><td>10477</td><td>force-learn</td></tr>
-  <tr><td>334</td><td>10564, 10560, 10557</td><td>Bugzilla bug 1144</td></tr>
-  <tr><td>336</td><td>10562</td><td>state removal messages</td></tr>
-  <tr><td>337</td><td>10565</td><td>Bugzilla bugs 1144, 1011: marks higher-states changed when GDS removes state so impasses regenerated</td></tr>
-  <tr><td>338</td><td>10567, 10568</td><td>Bugzilla bug 1145 fix, but **noticed rhs function actions dont-learn and force-learn unimplemented** which are required before tests from csoar can be ported</td></tr>
-  <tr><td>352</td><td>10608</td><td>Bugzilla Bug 517 fix ported to jSoar</td></tr>
-  <tr><td>538</td><td>11036</td><td>Corrected select command</td></tr>
-  <tr><td>537</td><td>10938</td><td>Added clear of id.unknown_level on garbage collected ids.</td></tr>
-</table>
-|| 584 || 10571, 10572, 10642, 10643  || Bugzilla bug 234, implemented new preference semantics for better/worse filter || 
-|| 587 || 10935 || Flattened out two sets of cyclical recursive functions, used in kernel garbage collection, that would cause stack overflow with long, deep working memories (such as a "linked list" of identifiers) ||
-|| 589 || 11001 || Added missing clear of chunk-free problem spaces when goal is removed ||
+| jSoar revisions | Soar 9 revisions | Notes |
+| --------------- | ---------------- | ----- |
+| 302 | 10477 | force-learn |
+| 334 | 10564, 10560, 10557 | Bugzilla bug 1144 |
+| 336 | 10562 | state removal messages |
+| 337 | 10565 | Bugzilla bugs 1144, 1011: marks higher-states changed when GDS removes state so impasses regenerated |
+| 338 | 10567, 10568 | Bugzilla bug 1145 fix, but **noticed rhs function actions dont-learn and force-learn unimplemented** which are required before tests from csoar can be ported |
+| 352 | 10608 | Bugzilla Bug 517 fix ported to jSoar |
+| 538 | 11036 | Corrected select command |
+| 537 | 10938 | Added clear of id.unknown_level on garbage collected ids. |
+| 584 | 10571, 10572, 10642, 10643 | Bugzilla bug 234, implemented new preference semantics for better/worse filter |
+| 587 | 10935 | Flattened out two sets of cyclical recursive functions, used in kernel garbage collection, that would cause stack overflow with long, deep working memories (such as a "linked list" of identifiers) |
+| 589 | 11001 | Added missing clear of chunk-free problem spaces when goal is removed |
