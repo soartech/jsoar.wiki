@@ -8,7 +8,7 @@ SoarUnit is a framework for unit testing Soar code introduced in JSoar 0.10.1. I
 
 **SoarUnit was created to support development of the [Bebot](http://github.com/daveray/bebot) Soar library. There are [numerous test examples there](http://github.com/daveray/bebot/tree/master/src/test/soar/bebot). Note that the tests are only compatible with JSoar.**
 
-**Example tests compatible with both JSoar and CSoar (for the waterjug demo) are available [here](http://wiki.jsoar.googlecode.com/hg/SoarUnitDemo.zip).**
+**Example tests compatible with both JSoar and CSoar (for the waterjug demo) are available [here](https://github.com/soartech/jsoar/wiki/SoarUnitDemo.zip).**
 
 # How Tests are Run
 
@@ -89,14 +89,14 @@ SoarUnit has a graphical user interface which displays the familiar green bar fr
 
 Here's the UI with all tests passing:
 
-http://wiki.jsoar.googlecode.com/git/soarunit-pass.png
+![](http://wiki.jsoar.googlecode.com/git/soarunit-pass.png)
 
 Right-clicking a test gives options for editing and debugging a test.
 
 Here's the UI with failing tests:
 
-http://wiki.jsoar.googlecode.com/git/soarunit-fail.png
+![](http://wiki.jsoar.googlecode.com/git/soarunit-fail.png)
 
 Here's the code coverage user interface:
 
-http://wiki.jsoar.googlecode.com/git/soarunit-fail.png
+![](http://wiki.jsoar.googlecode.com/git/soarunit-fail.png)
