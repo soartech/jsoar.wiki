@@ -6,12 +6,12 @@ I ran some performance tests between JSoar and CSoar. Here's the relevant versio
 
 - Intel Core2 Duo T5700, 2.19 GHz, 4GB RAM (3.0GB reported in Windows)
 - Windows XP SP3, 32-bit
-- !JSoar trunk revision 417 on JDK 1.6.0_11
-- !CSoar 9.0.1 RC4 release by Jon Voigt 6/11/2009
+- JSoar trunk revision 417 on JDK 1.6.0_11
+- CSoar 9.0.1 RC4 release by Jon Voigt 6/11/2009
 
 I ran three separate tests.
 
-## !FunctionalTests_testTowersOfHanoi.soar
+## FunctionalTests_testTowersOfHanoi.soar
 
     JSoar
     client
@@ -28,7 +28,7 @@ I ran three separate tests.
     0.232  0.359
     0.219  0.360
 
-## !FunctionalTests_testArithmetic.soar
+## FunctionalTests_testArithmetic.soar
 
     JSoar
     client
