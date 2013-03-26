@@ -48,3 +48,7 @@ Although the filename and line number aren't that interesting, the method name i
 
 - [Soar Home Page](http://sitemaker.umich.edu/soar/home)
 - [Soar Kernel Code Guide ](http://winter.eecs.umich.edu/soarwiki/Development/Soar_Kernel_Code_Guide)
+
+### Related Work
+
+- [Automated Support for Porting](https://github.com/soartech/jsoar/wiki/Auto-conversion-investigation)
