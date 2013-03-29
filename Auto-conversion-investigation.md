@@ -4,13 +4,13 @@ Following the initial conversation, Bob Marinier had the following suggestions:
 
 * Gather a list of code changes that are typically required. Possible sources include looking at code that has already been ported, perform knowledge acquisition sessions with people who have experience porting code
   * Recent code that has been touched includes
-    * epmem (not finished),
-    * cdps stuff (see cdps port notes.txt),
-    * wma stuff (see wma porting notes.txt) and
-    * chunking cleanup (related to the cdps stuff, see chunking cleanup.txt)
+     * epmem (not finished),
+     * cdps stuff (see cdps port notes.txt),
+     * wma stuff (see wma porting notes.txt) and
+     * chunking cleanup (related to the cdps stuff, see chunking cleanup.txt)
   * Note that there are at least two classes of porting:
-    1. porting entire files (e.g., the wma and epmem stuff) and
-    2. porting updates to individual functions (e.g., the cdps / chunking stuff).
+     1. porting entire files (e.g., the wma and epmem stuff) and
+     2. porting updates to individual functions (e.g., the cdps / chunking stuff).
     Of course, even when porting entire files, there are still tendrils from those files that invade other existing code, so there is overlap between these.
 * When applying transformations to the code, keeping a list of annotations about why each change was made/suggested can help the user understand what the tool did
 * Ideally, any solution will be modular so that translation units can easily be added / removed
