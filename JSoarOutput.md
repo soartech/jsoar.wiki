@@ -11,7 +11,7 @@ See also [[JSoarEvents]], [[JSoarOutput]]
 
 # Handling Output Commands with SoarBeans
 
-JSoar has built-in support for automatically converting working memory to Java object, called !SoarBeans. The basic idea is that you define a Java class, the bean, and then register an output command handler with `SoarBeanOutputManager`. When an output command is detected, the Soar working memory elements will be converted to an instance of your class and passed to a handler method you provide. 
+JSoar has built-in support for automatically converting working memory to Java object, called SoarBeans. The basic idea is that you define a Java class, the bean, and then register an output command handler with `SoarBeanOutputManager`. When an output command is detected, the Soar working memory elements will be converted to an instance of your class and passed to a handler method you provide. 
 
 An example will make this clearer. Suppose you have a command called `move-to-point` which takes speed and location parameters:
 
@@ -22,7 +22,7 @@ An example will make this clearer. Suppose you have a command called `move-to-po
              ^x 45
              ^y 99
 
-Processing this output command with `Wmes.matcher()` isn't too, bad, but is still tedious. With !SoarBeans, we'll add a new class:
+Processing this output command with `Wmes.matcher()` isn't too, bad, but is still tedious. With SoarBeans, we'll add a new class:
 
     import java.awt.Point;
     
