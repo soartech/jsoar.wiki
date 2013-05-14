@@ -9,7 +9,7 @@ See also [[JSoarEvents]], [[JSoarOutput]]
 
 # Output Commands
 
-# Handling Output Commands with !SoarBeans
+# Handling Output Commands with SoarBeans
 
 JSoar has built-in support for automatically converting working memory to Java object, called !SoarBeans. The basic idea is that you define a Java class, the bean, and then register an output command handler with `SoarBeanOutputManager`. When an output command is detected, the Soar working memory elements will be converted to an instance of your class and passed to a handler method you provide. 
 
