@@ -2,7 +2,7 @@
 
 # Introduction
 
-JSoar has built-in support for implementing simple environments by embedding !JavaScript, Python, or Ruby code directly in Soar source files. It accomplishes this with help from the [JSR-223 Java Scripting API](https://scripting.dev.java.net/). Any language that has JSR-223 support can be used. 
+JSoar has built-in support for implementing simple environments by embedding JavaScript, Python, or Ruby code directly in Soar source files. It accomplishes this with help from the [JSR-223 Java Scripting API](https://scripting.dev.java.net/). Any language that has JSR-223 support can be used. 
 
 JSoar scripting can be used for many things:
 
@@ -25,7 +25,7 @@ For example
         soar.print("hello, Soar");
     }
 
-Note that the script command can be run interactively in the JSoar debugger.This allows inspection of the environment at runtime. To make this more convenient, default aliases are set up for !JavaScript, Python, and Ruby:
+Note that the script command can be run interactively in the JSoar debugger.This allows inspection of the environment at runtime. To make this more convenient, default aliases are set up for JavaScript, Python, and Ruby:
 
     > js soar.print("Hello from JavaScript");
     > py soar.trace("Hello from Python");
@@ -46,13 +46,13 @@ The `--reset` option is useful for files you'll be sourcing multiple times in th
 
 # Setup
 
-This section describes setup necessary for various scripting engines. The short answer is that any JSR-223 compliant engine can be added to !JSoar's classpath and it will be automatically available.
+This section describes setup necessary for various scripting engines. The short answer is that any JSR-223 compliant engine can be added to JSoar's classpath and it will be automatically available.
 
 ## JavaScript
 
 JavaScript support is included with Java 1.6 by default. Thus, no additional setup is necessary to use it.
 
-*Note that on Mac OS X, the !JavaScript engine might not be included by default. [This page](http://jmesnil.net/weblog/2008/05/14/how-to-include-javascript-engine-in-apples-java-6-vm) describes the process of installing it on OS X.*
+*Note that on Mac OS X, the JavaScript engine might not be included by default. [This page](http://jmesnil.net/weblog/2008/05/14/how-to-include-javascript-engine-in-apples-java-6-vm) describes the process of installing it on OS X.*
 
 ## Python
 
@@ -64,7 +64,7 @@ JavaScript support is included with Java 1.6 by default. Thus, no additional set
 
 # Examples
 
-There are example implementations of a waterjugs environment in !JavaScript, Python and Ruby. There's a common Soar file with the agent's rules and then separate files for each scripting engine.
+There are example implementations of a waterjugs environment in JavaScript, Python and Ruby. There's a common Soar file with the agent's rules and then separate files for each scripting engine.
 
 In each example, the input-link looks like:
 
@@ -111,6 +111,11 @@ and the output commands are:
 **Don't forget that you can source these URLs directly in the JSoar debugger!**
 
 # Scripting API
+The scripting API exposes a `soar` object, from which you can get an `agent`, which gets you all functions from the agent. For example, if you wanted a random number from the agent's RNG, you could do this:
+
+    script javascript { soar.agent.getRandom().nextDouble() }
+
+The full APIs are defined [here](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/resources/org/jsoar/script)
 
 # RHS Functions
 
@@ -123,3 +128,4 @@ When an scripting engine is initialized, a RHS function with the same name as th
     }
 
 Note that proper escaping is necessary and all issues with evaluating arbitrary text in a scripting language applies. Be careful. Generally, it's easier to install a custom RHS function using the scripting API described above, i.e. **soar.rhsFunction()**.
+
