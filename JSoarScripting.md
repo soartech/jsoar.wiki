@@ -115,7 +115,7 @@ The scripting API exposes a `soar` object, from which you can get an `agent`, wh
 
     script javascript { soar.agent.getRandom().nextDouble() }
 
-The full APIs are defined [here](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/resources/org/jsoar/script)
+The full APIs are defined [here](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/resources/org/jsoar/script).
 
 # RHS Functions
 
