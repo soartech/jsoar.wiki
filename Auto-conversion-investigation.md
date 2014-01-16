@@ -84,3 +84,23 @@ Jsoar includes a ByRef<T> (org.jsoar.util.ByRef<T>) class to help handle this pa
 * For handling C compile time flags that include or omit logging, check the Logger.isXEnabled() functions.
 * In some cases, it is less efficient to add a field to a data structure than to maintain a map from the struct to the value.  This is particularly true if the field is often null, or it is only used in a one class.
 
+# The Adaptables Pattern:
+Credit: Bob Marinier
+
+In JSoar, the Agent class holds various objects that need to work together, e.g., RecognitionMemory, Decider, Trace, EpisodicMemory, etc. (This is analogous to CSoar's use of the agent structure.)
+
+In CSoar, in order to give various functions access to these objects, a pointer to the agent structure is passed in. This makes it very difficult to test components in isolation, since you need an entire agent to call most interesting functions.
+
+JSoar works around this limitation using the Adaptable pattern. Instead of passing around an Agent object, an Adaptable object is passed around (it is usually called context). Static methods in the Adaptables class can be called to extract whatever is wanted from the Adaptable object. For example, if you want a Trace object, you do this:
+
+Trace trace = Adaptables.adapt(context, Trace.class);
+
+The Agent class extends the AbstractAdaptable class, which implements the Adaptable interface. Thus, you can pass in a full Agent instance wherever an Adaptable is needed. However, for unit testing purposes, you can also construct a minimal Adaptable instance that only contains the parts needed by whatever you are testing. Thus, you avoid needing a full agent for testing. For example, the DefaultSemanticMemory unit tests construct an Adaptable that just contains a SymbolFactoryImpl and PropertyManager like this:
+
+context = AdaptableContainer.from(new SymbolFactoryImpl(), new PropertyManager());
+
+(where context is an AdaptableContainer, which extends AbstractAdaptable just like the Agent class).
+
+Internally, when you call Adaptables.adapt, it is basically looping over all of the registered classes to find the one you want, and thus takes time linear in the number of registered classes. Thus, you will sometimes see classes in JSoar that cache the classes they care about in local members (e.g., they do the lookup in their constructors). However, note that the number of classes is small, and so even without caching, you are unlikely to see any noticeable performance hit (and thus you also see lots of places that don't bother caching).
+
+Finally, in addition to Adaptables.adapt, there is also Adaptables.require. The difference is that adapt will return a null pointer if the class you ask for doesn't exist in the Adaptable, whereas require will throw an exception. It seems that if the class you want really is required, then you should call require instead of adapt. But there seems to have been some sloppiness here, so that most places call adapt instead (I'm guilty of this, too). So anyway, try to use the right one.
