@@ -74,3 +74,13 @@ A tool that remembers (wme type object)->value.id.epmem_valid has been mapped to
   `if (wmeValueId.smem_lti == 0)`
 
   Its easy to make a mistake and have the wrong number of negations.
+
+Additional notes gathered during the process of porting Semantic and Episodic Memory:
+
+* When making small inner classes to represent things like pairs, they should almost always be static inner classes.  Non static classes keep a reference to an instance of the outer class, which can result in odd leaks or errors.
+* Keep an eye out for primitives passed as references.  This looks like: 
+  `void foobar(int& count).  
+Jsoar includes a ByRef<T> (org.jsoar.util.ByRef<T>) class to help handle this pattern.
+* For handling C compile time flags that include or omit logging, check the Logger.isXEnabled() functions.
+* In some cases, it is less efficient to add a field to a data structure than to maintain a map from the struct to the value.  This is particularly true if the field is often null, or it is only used in a one class.
+
