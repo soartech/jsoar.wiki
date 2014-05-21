@@ -28,7 +28,7 @@ There are a number of RHS functions include with JSoar that aren't available in 
 - `(min <a> ...)` - Returns the min of 1 or more numbers. Preserves the type (int/double) of the minimum that was found.
 - `(list 1 2 3 4)` - Builds a linked list of its arguments
 - `(format <format-string> <args...>)` - Equivalent to sprintf in C or String.format in Java.
-- `log` - Log data. See [[JSoarLogging]] for details.
+- `(log)` - Log data. See [[JSoarLogging]] for details.
 
 Here's an example (possibly useless) that reads an RSS feed into working memory using the `get-url` and `from-xml` functions:
 
