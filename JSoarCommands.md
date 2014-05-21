@@ -8,6 +8,7 @@ JSoar adds a few new commands on top of those inherited from the C implementatio
 - `rhs-functions` - list all installed RHS functions along with min/max number of arguments
 - `qmemory` - A command-line interface to `QMemory`. See [[JSoarOutput]] for more info.
 - `log` - A command (and RHS function) for controlling log output to the trace and, optionally, to an slf4j-compatible logging implementation. See [[JSoarLogging]] for more info.
+- `handler` - Disables or enables a RHS function entirely (short-circuiting the RHS function callback) for increased performance. Usage: `handler [{--enable | --disable} RHS-FUNCTION]`
 
 # Creating New Commands
 
