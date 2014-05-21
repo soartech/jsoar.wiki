@@ -54,13 +54,17 @@ The LOGGER-NAME is optional. If specified, it will print to the specified logger
 
 The LOG-LEVEL is one of: trace, debug, info, warn, error (listed in increasing levels of logging priority). Regardless of the current log-level (set by `log --level`), all messages are sent to the SLF4J-compatible logging implementation (if present) with the specified log-level. The messages will also be printed to the trace if the current log-level is at or below the message's specified log-level. For example, if `log --level` is set to `info`, then only messages with LOG-LEVEL set to `info`, `warn`, or `error` will get printed to the trace, and the others will be silently dropped.
 
-The MESSAGE can take several forms. If `log` is called as a command, then MESSAGE is just a list of strings to get printed to the log. These strings will be printed with a single space between them. To preserve spacing within strings, use quotes. No Soar-level string-substitution or pattern-matching is applied to the strings. For example, executing the following as a Soar command:
+The MESSAGE can take several forms. If `log` is called as a command, then MESSAGE is just a list of strings to get printed to the log. These strings will be printed with a single space between them. To preserve spacing within strings, use quotes. No Soar-level string-substitution or pattern-matching is applied to the strings. For example, executing the following as a Soar command (in this example, `␣` is the space character):
 
-```log test-logger info I like    to    "program in     Soar"```
+``
+log test-logger info I like␣␣␣␣to␣␣␣␣"program in␣␣␣␣Soar"
+``
 
 may produce this output:
 
-```[INFO 2014-05-21 09:45:09.436] test-logger: I like to program in     Soar```
+``
+[INFO 2014-05-21 09:45:09.436] test-logger: I like to program in␣␣␣␣Soar
+``
 
 On the other hand, if `log` is called as a RHS function, a rich feature set is available. Soar will automatically perform any pattern matching and then concatenate all strings together. For example, consider these production rules:
 
