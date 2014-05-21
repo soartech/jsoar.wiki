@@ -112,7 +112,9 @@ In this example, we see that the bracket pairs `{}` are used to indicate substit
 
 # Enabling / Disabling Logging
 
-Disabling or enabling logging controls both trace output as well as the SLF4J-compatible logging implementation; this means that if logging is disabled, nothing gets logged anywhere, period. Additionally, `log --disable` has special behavior: it will disable the RHS function entirely. This means that the RHS function is short-circuited in Soar's execution logic and is never called (not even as a NOP function). This is a performance feature so that logging will not slow down Soar in a production setting. Keep in mind that if logging is disabled, it cannot be re-enabled from the RHS function (for obvious reasons), and the `log --enable` command must be executed instead.
+Disabling or enabling logging controls both trace output as well as the SLF4J-compatible logging implementation; this means that if logging is disabled, nothing gets logged anywhere, period.
+
+If performance is critical, `log --disable` may not be sufficient. In this case, you can use the `handler` RHS function to completely disable the `log` RHS function. To do this, run: `handler --disable log`. `handler` will disable a RHS function entirely. This means that the RHS function is short-circuited in Soar's execution logic and is never called (not even as a NOP function). If you need to enable/disable logging from a RHS function, you can use the `cmd` RHS function: `(cmd handler --enable log)`.
 
 # Strict Mode
 
@@ -124,4 +126,3 @@ The primary purpose of strict mode is to help you catch typos in your logger nam
 
 `log` can be called either as a Soar command or as a RHS function. The syntax is the same for both. Their behavior is nearly identical, the differences being:
 * When used as a RHS function, Soar will parse the arguments to `log`, whereas it will not do this for commands. This means that arguments to `log`, when used as a command, will be treated as string literals, and no pattern-matching / string-replacement will occur.
-* If logging has been turned off entirely (using the `log --disable`), it cannot be turned back on using the RHS function--the `log` command must be used instead. This is done for performance reasons (specifically, the RHS function is never even called if logging is turned off).
