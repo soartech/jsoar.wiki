@@ -12,6 +12,8 @@ See also:
 - [[JSoarSystemProperties]]
 - [[JSoarLegilimens]] - Remote, web-based debugging
 - [[JSoarSemanticMemory]]
+- [[JSoarEpisodicMemory]]
+
 _For information about using the JSoar debugger, see [[JSoarDebugger]]_
 
 # Introduction
