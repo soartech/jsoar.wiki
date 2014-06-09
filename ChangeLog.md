@@ -1,3 +1,27 @@
+### 0.14.0 (released 6/??/2014)
+
+- Ported Episodic Memory from CSoar
+- Ported Working Memory Activation from CSoar
+- Ported CDPS from CSoar
+- Ported updates to Semantic Memory from CSoar
+- Implemented Semantic Memory math queries (ported to CSoar)
+- Ported updates to Reinforcement Learning from CSoar
+- Ported additional commands from CSoar (e.g., rete-net)
+- Ported additional RHS functions from CSoar (e.g., cmd)
+- Updated Tcl support to jtcl
+- Added jsoar-performance-testing project (works with CSoar, too)
+- Ported various bug fixes from CSoar
+- Various jSoar-specific bug fixes
+- Added maven support
+- Added experimental features (not yet ported to CSoar)
+  - log command/RHS function: [JSoarLogging](../JSoarLogging)
+  - handler RHS function: ability to enable/disable any RHS function (e.g., can disable "write" for performance)
+  - Episodic Memory deliberate storage (new command type agent can create on epmem link)
+  - epmem --add: command to add memories to Episodic Memory
+  - epmem --set inclusions: instead of or in addition to specifying exclusions
+
+### 0.13.0 (not released; changes listed with 0.14.0)
+
 ### 0.12.0 (released 6/16/2011)
 
 - Upgrade CSoar support in [[SoarUnit]] to 9.3.1
