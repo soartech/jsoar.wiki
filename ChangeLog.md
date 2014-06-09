@@ -15,10 +15,10 @@
 - Added maven support
 - Added experimental features (not yet ported to CSoar)
   - log command/RHS function: [JSoarLogging](../JSoarLogging)
-  - handler RHS function: ability to enable/disable any RHS function (e.g., can disable "write" for performance)
-  - Episodic Memory deliberate storage (new command type agent can create on epmem link)
-  - epmem --add: command to add memories to Episodic Memory
-  - epmem --set inclusions: instead of or in addition to specifying exclusions
+  - handler RHS function: ability to enable/disable any RHS function (e.g., can disable "write" for performance) [JSoarLogging](../JSoarLogging)
+  - Episodic Memory deliberate storage (new command type agent can create on epmem link) [JSoar Episodic Memory](../JSoarEpisodicMemory)
+  - epmem --add: command to add memories to Episodic Memory [JSoar Episodic Memory](../JSoarEpisodicMemory)
+  - epmem --set inclusions: instead of or in addition to specifying exclusions [JSoar Episodic Memory](../JSoarEpisodicMemory)
 
 ### 0.13.0 (not released; changes listed with 0.14.0)
 
