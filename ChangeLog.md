@@ -15,10 +15,10 @@
 - Added maven support
 - Added experimental features (not yet ported to CSoar)
   - [log command/RHS function](JSoarLogging)
-  - [handler RHS function](../JSoarLogging#enabling--disabling-logging)
-  - [Episodic Memory deliberate storage](../JSoarEpisodicMemory#deliberate-storage)
-  - [epmem --add](../JSoarEpisodicMemory#custom-memories)
-  - [epmem --set inclusions](../JSoarEpisodicMemory#inclusion-list)
+  - [handler RHS function](JSoarLogging#enabling--disabling-logging)
+  - [Episodic Memory deliberate storage](JSoarEpisodicMemory#deliberate-storage)
+  - [epmem --add](JSoarEpisodicMemory#custom-memories)
+  - [epmem --set inclusions](JSoarEpisodicMemory#inclusion-list)
   - smem --lastcue : gives performance information about the last smem command
 
 - Known issues
