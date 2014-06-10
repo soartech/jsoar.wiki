@@ -20,6 +20,9 @@
   - [epmem --add](../JSoarEpisodicMemory#custom-memories)
   - [epmem --set inclusions](../JSoarEpisodicMemory#inclusion-list)
 
+- Known issues
+  - An operator must be proposed before the first episodic memory is recorded or else the substate gets recorded as part of the episode. Doesn't seem to be an issue in CSoar or in practice.
+
 ### 0.13.0 (not released; changes listed with 0.14.0)
 
 ### 0.12.0 (released 6/16/2011)
