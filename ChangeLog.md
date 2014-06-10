@@ -19,6 +19,7 @@
   - [Episodic Memory deliberate storage](../JSoarEpisodicMemory#deliberate-storage)
   - [epmem --add](../JSoarEpisodicMemory#custom-memories)
   - [epmem --set inclusions](../JSoarEpisodicMemory#inclusion-list)
+  - smem --lastcue : gives performance information about the last smem command
 
 - Known issues
   - An operator must be proposed before the first episodic memory is recorded or else the substate gets recorded as part of the episode. Doesn't seem to be an issue in CSoar or in practice.
