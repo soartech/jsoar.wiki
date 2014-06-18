@@ -72,14 +72,14 @@ Like with other epmem commands, the ^store WME must be removed and re-added in o
 
 Custom memories can be inserted into epmem using the `epmem --add` command. To add a single episode to epmem, use a syntax like:
 ```
-epmem --add { (<s> ^my.test.memory <mem> ^multi-valued 1 2 3 ^test true ^just-an-id <id>) (<mem> ^count 5) }
+epmem --add { (state <s> ^my.test.memory <mem> ^multi-valued 1 2 3 ^test true ^just-an-id <id>) (<mem> ^count 5) }
 ```
 
-The `epmem --add` command will automatically detect which variable represents the top state, so you don't need to use `<s>` if you don't want to.
+The `epmem --add` command will use the variable preceded by "state" to represent the top state. If you don't use "state", then it will treat the first variable in the first clause as the top state.
 
 To add multiple memories in one command, just enclose each memory in its own set of braces:
 ```
-epmem --add { { (<s> ^memory 1) } { (<s> ^memory <mem>) (<mem> ^count 2) } }
+epmem --add { { (state <s> ^memory 1) } { (state <s> ^memory <mem>) (<mem> ^count 2) } }
 ```
 
 If you need to call the `epmem --add` command from the RHS, you will need to replace the outermost braces with pipes:
@@ -88,7 +88,7 @@ sp {test
    (state ...)
 -->
    (...)
-   (cmd epmem --add | { (<s> ^memory 1) } { (<s> ^memory <mem>) (<mem> ^count 2) } |)
+   (cmd epmem --add | { (state <s> ^memory 1) } { (state <s> ^memory <mem>) (<mem> ^count 2) } |)
 }
 ```
 
@@ -96,6 +96,6 @@ For convenience, the `epmem --add` command can also read from a file: `epmem --a
 
 Note that if you use Tcl, replace the outermost braces with double-quotes to enable Tcl variable substitution:
 ```
-epmem --add "(<s> ^a.single.memory <mem>)"
-epmem --add "{(<s> ^first.memory <mem>)} {(<s> ^of <of>) (<of> ^two memories)}"
+epmem --add "(state <s> ^a.single.memory <mem>)"
+epmem --add "{(state <s> ^first.memory <mem>)} {(state <s> ^of <of>) (<of> ^two memories)}"
 ```
