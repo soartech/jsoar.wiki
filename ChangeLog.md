@@ -23,6 +23,7 @@
 
 - Known issues
   - An operator must be proposed before the first episodic memory is recorded or else the substate gets recorded as part of the episode. Doesn't seem to be an issue in CSoar or in practice.
+  - Not yet tested with Java 8.
 
 ### 0.13.0 (not released; changes listed with 0.14.0)
 
