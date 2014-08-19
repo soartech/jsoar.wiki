@@ -3,7 +3,8 @@ This page is intended to facilitate collaboration during the refactor/redesign o
 ### Classes
 Below is an outline of the new classes and descriptions of their intended roles:
 
-`    /**
+`    
+/**
      * Encapsulates data and queries pertaining to a specific single episode. 
      * Code responsible for doing the work of episode recreation should live 
      * here. This is also the interface through which the DNFGraph accesses
