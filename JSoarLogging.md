@@ -41,6 +41,8 @@ Option | Arguments | Description
 --echo | off &#124; simple &#124; on | Changes the trace echo level. If `off`, log output is routed through the SLF4J-compatible logging implementation only, and trace output is disabled. If `simple`, logger messages are printed to the trace. If `on`, logger messages are printed to the trace with additional decorations (log-level of message, timestamp, and logger name). Default: `on`.
 --level | trace &#124; debug &#124; info &#124; warn &#124; error | Changes the minimum log-level to display to the trace (console output is still controlled by the specific SLF4J-compatible logging implementation). Default: `info`.
 --collapse | None. | Removes whitespace between log arguments (only used during an actual log command).
+--source | {disk &#124; stack &#124; none} | Change which logger will be used when one is not specified. If `disk` is specified, the logger will be named after the file in which the current production was sourced from (if available). If `stack` is specified, the logger will be named after the current operator in the goal stack. If `none` is specified, the `default` logger will be used.
+--abbreviate | {yes &#124; enable &#124; on} &#124; {no &#124; disable &#124; false} | When the logger name is not specified, this changes whether or not the log command should try to abbreviate source locations by using only the first letter of intermediate paths. For example, `path:to:file.soar` versus `p:t:file.soar`
 
 ## How to log stuff
 
@@ -50,7 +52,7 @@ Logging itself is straightforward. The syntax is:
 log [LOGGER-NAME] LOG-LEVEL MESSAGE ...
 ```
 
-The LOGGER-NAME is optional. If specified, it will print to the specified logger (if that logger doesn't exist, it will create it automatically--unless you are in strict mode, which will throw an exception instead); otherwise, the logger named `default` is used instead.
+The LOGGER-NAME is optional. If specified, it will print to the specified logger (if that logger doesn't exist, it will create it automatically--unless you are in strict mode, which will throw an exception instead); otherwise, it will auto-generate one depending on the `--source` setting.
 
 The LOG-LEVEL is one of: trace, debug, info, warn, error (listed in increasing levels of logging priority). Regardless of the current log-level (set by `log --level`), all messages are sent to the SLF4J-compatible logging implementation (if present) with the specified log-level. The messages will also be printed to the trace if the current log-level is at or below the message's specified log-level. For example, if `log --level` is set to `info`, then only messages with LOG-LEVEL set to `info`, `warn`, or `error` will get printed to the trace, and the others will be silently dropped.
 
