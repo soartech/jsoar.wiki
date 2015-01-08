@@ -1,13 +1,16 @@
 See also [[JSoarEvents]], [[JSoarOutput]]
 # Introduction
 
+JSoar has convenience classes that allow users to listen for specific types of WMEs that appear on the output link.
+
+
+# General API
+
+The output link can be read via the general WME api.
+
 - Register for `OutputEvent` (see also [[JSoarEvents]])
 - When the event fires, get output commands from `InputOutput.getPendingCommands()` (or handle WME changes in `OutputEvent` directly)
 - Use `Wmes.matcher()` to extract data from the output command working memory structures.
-
-# Core Output
-
-# Output Commands
 
 # Handling Output Commands with SoarBeans
 
@@ -52,3 +55,27 @@ That's it. Some other random facts:
 - A bean property must either be public, or provide a setter method.
 - SoarBeans makes an effort to autoconvert, e.g. int to string, etc.
 - Simple name conversion is supported, e.g. `my-name` in Soar, becomes `myName` in Java.
+
+# Output Commands API
+
+JSoar has built-in support for reading "command"-style WMEs that appear on the output link. This API is useful for quick one-off command registrations that don't warrant writing a full Java bean class, or for handling structural cases (such as circular references) not handled by the SoarBeans API.
+
+For example, to register for the `move-to-point` command above, attach a new `OutputCommandManager` to an agent and register a new `OutputCommandHandler` that listens for the command:
+
+    OutputCommandManager outputManager = new OutputCommandManager(agent.getEvents());
+    OutputCommandHandler handler = new OutputCommandHandler()
+    {
+        @Override
+        public void onCommandRemoved(String commandName, Identifier commandId)
+        {
+            // Called when "move-to" commands are removed from the output link.
+        }
+    
+        @Override
+        public void onCommandAdded(String commandName, Identifier commandId)
+        {
+            // Called when "move-to" commands are added to the output link.
+        }
+    };
+    outputManager.registerHandler("move-to", handler);
+
