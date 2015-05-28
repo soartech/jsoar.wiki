@@ -1,4 +1,4 @@
-### 0.14.3 (released 5/26/2015)
+### 0.14.3 (released 5/28/2015)
 - New helper classes for simple output handling. See [OutputCommandManager](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/java/org/jsoar/kernel/io/commands/OutputCommandManager.java)
 - Log command/RHS function improvements. See [JSoar Logging](https://github.com/soartech/jsoar/wiki/JSoarLogging)
 - Bug fixes (some ported from CSoar)
