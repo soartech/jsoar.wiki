@@ -6,7 +6,7 @@ You've constructed an agent, but no output appears in the console when you run i
 
 ## Does JSoar run on Mac?
 
-[Yes.](RunningJSoarOnMac)
+Yes. If it doesn't "just work" for you, check the following: that the jsoar launch script has Unix line endings and that JAVA_HOME is defined.
 
 ## What about SML?
 
