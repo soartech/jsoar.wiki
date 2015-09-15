@@ -100,3 +100,44 @@ Here's the UI with failing tests:
 Here's the code coverage user interface:
 
 ![](http://wiki.jsoar.googlecode.com/git/soarunit-fail.png)
+
+# Dealing with Custom RHS functions
+Your actual system may have RHS functions in it that your agent uses. You want to test the agent in SoarUnit, but the RHS functions are not available there. What to do?
+
+First, consider whether your RHS functions could be built into the Soar code (e.g., using Tcl, jython, jruby, or javascript). If not, then we can use Tcl to replace all the calls to the RHS functions with calls to Tcl stubs. Here's an example:
+
+    set soarUnitRhsNames "myRhsFunc yourRhsFunc"
+    
+    rename sp spSoarUnitInternal
+    
+    # this version of sp replaces all calls to identified RHS functions with calls to the tcl versions
+    # e.g., (myRhsFunc <foo>) becomes (tcl |myRhsFunc <foo>|)
+    # to simplify, we will assume that the next closing paren after the RHS function name is the end of the call
+    # i.e., we will not look for escaped or nested parens
+    proc sp { body } {
+    	global soarUnitRhsNames
+    	foreach rhsName $soarUnitRhsNames {
+		    # find all instances of myRhsFunc, capture starting at myRhsFunc up to first closing paren, and replace with (tcl |captured stuff|)
+		    # \((myRhsFunc [^\)]*)\) = find an open paren followed by myRhsFunc, and then any non-closing paren chars followed by a closing paren char
+		    #  capture the part between the open and close parents
+		    # (tcl |\1|) = replace with a call to the tcl RHS func with the original call passed as a string arg in verical pipes
+	    
+		    # we want to substitute the variable name, but all the square brackets and backslashes in a regex break normal substitution
+		    # so we do a special substitution that ignores backslashes and square brackets to avoid having to escape everything
+		    set regex [subst -nobackslashes -nocommands {\(($rhsName [^\)]*)\)}]
+		    
+		    set body [regsub -all $regex $body {(tcl |\1|)}]
+	    }
+	    
+	    spSoarUnitInternal "$body"
+    }
+    
+    proc myRhsFunc { args } {
+    	return whatever
+    }
+    
+    proc yourRhsFunc { args } {
+    	return something
+    }
+    
+What this essentially does is intercept all calls to sp, and then pre-process the strings that make up the rule bodies to replace any calls to identified RHS functions with calls to tcl procs of the same name. You can then write those Tcl procs to do whatever you want (since this is just testing, returning hard-coded values is often sufficient). A limitation of this is that calls to the `tcl` RHS function always return strings, so if you want to return numbers (or even structures), you might want to modify this to add the appropriate casts for each RHS function. It may also be possible to use one of the other scripting languages instead (I think you still need to use Tcl to intercept the sp command, but you may be able to substitute a call to, e.g., the `javascript` RHS function instead of `tcl`.
