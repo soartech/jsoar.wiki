@@ -127,6 +127,20 @@ First, consider whether your RHS functions could be built into the Soar code (e.
 		    set regex [subst -nobackslashes -nocommands {\(($rhsName [^\)]*)\)}]
 		    
 		    set body [regsub -all $regex $body {(tcl |\1|)}]
+
+		    # the way Soar variables are substituted is different, so we need to adjust for that
+		    # in a normal RHS function call, something like (myfunc <foo>) will substitute the bound value for <foo>
+		    # but when it's converted to a tcl call, it looks like (tcl |myfunc <foo>|) -- now the variable is just embedded in a string and won't be substituted
+		    # what we want is actually (tcl |myfunc |<foo>), or actually (tcl |myfunc |<foo>||) since the variable may not be at the end of the command
+		    # note we can't just change the original call to put pipes around the variable, as this would work for tcl but not the original (actual) function call
+		    # so what we'll do is find all instances of tcl $rhsName and replace any <*> with |<*>|
+		    # this is a little aggressive, but will work in the vast majority of cases
+		    # (\(tcl \|cs2tts )(\<\S+\>)([^\)]\)) = find an open paren followed by tcl MyRhsFunc space, then a Soar variable, and then any non-closing paren chars followed by a closing paren char
+		    #                                       capture the Soar variable and the stuff before and after
+		    # \1|\2|\3 = replace the Soar variable with the Soar variable in pipes and leave the rest as it was
+		    set regex [subst -nobackslashes -nocommands {(\(tcl \|$rhsName )(\<\S+\>)([^\)]\))}]
+
+		    set body [regsub -all $regex $body {\1|\2|\3}]
 	    }
 	    
 	    spSoarUnitInternal "$body"
