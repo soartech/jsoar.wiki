@@ -1,5 +1,7 @@
 *See also [this blog post](http://blog.darevay.com/2010/08/scripting-jsoar/)*
 
+*For information on Tcl, see [[JSoarTclSupport]]*
+
 # Introduction
 
 JSoar has built-in support for implementing simple environments by embedding JavaScript, Python, or Ruby code directly in Soar source files. It accomplishes this with help from the [JSR-223 Java Scripting API](https://scripting.dev.java.net/). Any language that has JSR-223 support can be used. 
