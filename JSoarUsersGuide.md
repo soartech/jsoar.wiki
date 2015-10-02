@@ -2,6 +2,7 @@ See also:
 - [Javadoc](http://darevay.com/jsoar/current/docs/jsoar-core/api/)
 - [[Faq]]
 - [[JSoarDebugger]]
+- [[JSoarTclSupport]]
 - [[JSoarScripting]]
 - [[JSoarPrinting]]
 - [[JSoarEvents]]
@@ -146,3 +147,7 @@ See [[JSoarOutput]] for more info on handling agent output.
 # System Properties
 
 See [[JSoarSystemProperties]] for info on system properties used to control JSoar.
+
+# Tcl Support
+
+See [[JSoarTclSupport]] for info on Tcl support in JSoar.
