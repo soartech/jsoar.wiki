@@ -10,6 +10,8 @@ So how is this different from [JSoar's other scripting support](https://github.c
 It's not clear if anyone has tried, but you can probably use both Tcl and another scripting language together if desired.
 
 # Enabling Tcl support
+First, you need the jsoar-tcl.jar file on your classpath (or the jsoar-tcl project in your workspace, if you're using Eclipse and working directly from source).
+
 From the command line, pass the `-Djsoar.agent.interpreter=tcl` flag to the JVM.
 
 Programmatically, before you create an agent, set the equivalent System property. E.g.,
