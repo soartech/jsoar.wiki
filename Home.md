@@ -46,8 +46,8 @@ Although the filename and line number aren't that interesting, the method name i
 
 ### Links
 
-- [Soar Home Page](http://sitemaker.umich.edu/soar/home)
-- [Soar Kernel Code Guide ](http://winter.eecs.umich.edu/soarwiki/Development/Soar_Kernel_Code_Guide)
+- [Soar Home Page](https://soar.eecs.umich.edu/)
+- [Soar Technical Documentation ](https://soar.eecs.umich.edu/articles/articles/technical-documentation)
 
 ### Related Work
 
