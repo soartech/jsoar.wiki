@@ -1,10 +1,20 @@
-### 0.14.6
+### 0.14.9 (unreleased)
+
+### 0.14.8
+
+### 0.14.7 (unreleased)
+
+
+### 0.14.6 (unreleased)
 
 - Added support for sourcing Soar code from the classpath (e.g., can load from a jar). Pushd/popd works, too.
 - Added prototype junit runner for SoarUnit
+- SoarUnit now supports Tcl with CSoar
+- SoarUnit displays long names better
+- Added support for numeric comparisons for strings and identifiers (ported from CSoar)
+- Added support for custom exeception handlers in SoarBeans
 
-
-### 0.14.5
+### 0.14.5 (unreleased)
 
 - Restored Java 7 compatibility (Java 8 features had leaked into the source)
 - Minor updates to JsonWmeUtils 
