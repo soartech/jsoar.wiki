@@ -1,3 +1,20 @@
+### 0.14.6
+
+- Added support for sourcing Soar code from the classpath (e.g., can load from a jar). Pushd/popd works, too.
+- Added prototype junit runner for SoarUnit
+
+
+### 0.14.5
+
+- Restored Java 7 compatibility (Java 8 features had leaked into the source)
+- Minor updates to JsonWmeUtils 
+
+### 0.14.4 (unreleased)
+
+- Changes to support maven
+- Added performance tests
+- Added JsonWmeUtils (supports JSON -> WME and WME -> JSON -- for adding JSON to the input-link and converting output WME structures to JSON)
+
 ### 0.14.3 (released 5/28/2015)
 - New helper classes for simple output handling. See [OutputCommandManager](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/java/org/jsoar/kernel/io/commands/OutputCommandManager.java)
 - Log command/RHS function improvements. See [JSoar Logging](https://github.com/soartech/jsoar/wiki/JSoarLogging)
