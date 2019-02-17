@@ -1,36 +1,63 @@
-### 0.14.9 (unreleased)
+### latest
+- Java 11 compatibility (only affects JSoar Debugger)
+- Ported nearly all commands to picocli
+- Reworked commands to match new CSoar 9.6.0 structure
+- Numerous JSoar Debugger enhancements
+    - Can specify a font scale level on the commandline (-DfontScale=1.0) -- great for HiDPI displays
+    - Ctrl+scroll wheel to dynamically change font scaling at runtime (imperfect, but works well enough)
+    - Added support for regex-based syntax highlighting
+    - Added command auto-complete
+    - Automatically show help for command while typing it
+    - Renamed "Goals" panel to "State Stack"
+    - Improved find support in trace window
+    - Improved filter support in production window
+    - Added stop command pane -- runs a specified command when Soar stops running (View -> Stop Command -- note you can make multiple of these)
+- Fixed all warnings in code (as reported by default Eclipse settings)
+- Full javadocs and source jars are built as part of the build process
 
-### 0.14.8
+### 0.14.9 (unreleased 11/17/2017)
+- Added `rand-int` and `rand-float` RHS functions. Should prefer these over existing `random-int` and `random-float` RHS functions, for CSoar compatibility
+- Added `timestamp` RHS function
+- Added `decide` command
+- Added support to `rl` command for a number of parameters that existed but weren't exposed via the command
+- Fixes to handle smem/epmem database paths that contain spaces
+- Fixes to handle URLs in jar files
+- Improvements to maven build process
+- SoarUnit compatibility with CSoar 9.6.0 with Tcl
 
-### 0.14.7 (unreleased)
+### 0.14.8 (released 6/2/2017)
+- JsonWmeUtils now has a boolean that toggles automatically converting multi-value attributes to an array
+- SQL handling improvements
 
+### 0.14.7 (unreleased 2/13/2017)
+- Added integer version of `make-constant-symbol` RHS function
+- Put more debug info in `SoarBeanException`
 
-### 0.14.6 (unreleased)
+### 0.14.6 (unreleased 2/13/2017)
 
-- Added support for sourcing Soar code from the classpath (e.g., can load from a jar). Pushd/popd works, too.
+- Added support for sourcing Soar code from the classpath (e.g., can load from a jar). `pushd`/`popd` work, too.
 - Added prototype junit runner for SoarUnit
 - SoarUnit now supports Tcl with CSoar
 - SoarUnit displays long names better
 - Added support for numeric comparisons for strings and identifiers (ported from CSoar)
-- Added support for custom exeception handlers in SoarBeans
+- Added support for custom exception handlers in SoarBeans
 
-### 0.14.5 (unreleased)
+### 0.14.5 (unreleased 8/9/2016)
 
 - Restored Java 7 compatibility (Java 8 features had leaked into the source)
-- Minor updates to JsonWmeUtils 
+- Minor updates to `JsonWmeUtils`
 
-### 0.14.4 (unreleased)
-
-- Changes to support maven
+### 0.14.4 (unreleased 2/12/2016)
+- Maven branch is now the main branch (master is abandoned); builds now done with maven
 - Added performance tests
-- Added JsonWmeUtils (supports JSON -> WME and WME -> JSON -- for adding JSON to the input-link and converting output WME structures to JSON)
+- Added `JsonWmeUtils` (supports JSON -> WME and WME -> JSON -- for adding JSON to the input-link and converting output WME structures to JSON)
 
 ### 0.14.3 (released 5/28/2015)
 - New helper classes for simple output handling. See [OutputCommandManager](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/java/org/jsoar/kernel/io/commands/OutputCommandManager.java)
 - Log command/RHS function improvements. See [JSoar Logging](https://github.com/soartech/jsoar/wiki/JSoarLogging)
 - Bug fixes (some ported from CSoar)
 - Memory improvements
-- Now requires Java 7 (next release will probably require Java 8)
+- Now requires Java 7
 
 ### 0.14.0 (released 6/18/2014)
 
