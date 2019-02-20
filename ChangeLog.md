@@ -1,6 +1,6 @@
 ### latest
 - Java 11 compatibility (only affects JSoar Debugger)
-- Ported nearly all commands to picocli
+- Ported nearly all commands to picocli (https://picocli.info/)
 - Reworked commands to match new CSoar 9.6.0 structure
 - Numerous JSoar Debugger enhancements
     - Can specify a font scale level on the commandline (-DfontScale=1.0) -- great for HiDPI displays
