@@ -10,8 +10,8 @@
     - Automatically show help for command while typing it
     - Renamed "Goals" panel to "State Stack"
     - Improved find support in trace window
-    - Improved filter support in production window
-    - Added stop command pane -- runs a specified command when Soar stops running (View -> Stop Command -- note you can make multiple of these)
+    - Improved filter support in production panel
+    - Added stop command panel -- runs a specified command when Soar stops running (to add, View -> Stop Command -- note you can make multiple of these)
 - Fixed all warnings in code (as reported by default Eclipse settings)
 - Full javadocs and source jars are built as part of the build process
 
