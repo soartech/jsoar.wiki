@@ -1,9 +1,14 @@
-### latest
+### 4.0 (not yet released)
+- The version number was updated to reflect the maturity of the code base. The version number is based on a review of the changelog:
+    - Version 0.9.1 should have been 1.0, because it involved hardening from actual use
+    - Version 0.10.0 should have been 2.0, because it added smem
+    - Version 0.14.0 should have been 3.0, because it added epmem, WMA, CDPS, etc.
+    - The new version should be 4.0 since it introduces major changes to the implementation of commands and significant additions to the debugger.
 - Java 11 compatibility (only affects JSoar Debugger)
 - Ported nearly all commands to picocli (https://picocli.info/)
 - Reworked commands to match new CSoar 9.6.0 structure
 - Numerous JSoar Debugger enhancements
-    - Can specify a font scale level on the commandline (-DfontScale=1.0) -- great for HiDPI displays
+    - Can specify a font scale level on the commandline (`-DfontScale=1.0`) -- great for HiDPI displays
     - Ctrl+scroll wheel to dynamically change font scaling at runtime (imperfect, but works well enough)
     - Added support for regex-based syntax highlighting
     - Added command auto-complete
