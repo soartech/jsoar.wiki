@@ -25,7 +25,7 @@ Legilimens is mostly configured through system properties:
 | Property | Default | Description |
 | -------- | ------- | ----------- |
 | jsoar.legilimens.autoStart | false | If `true`, then Legilimens will be started automatically when the first `ThreadedAgent` instance is created. If Legilimens is not on the classpath, a warning is printed and this property is ignored. |
-| jsoar.legilimens.root | "/jsoar" | The "application root" of the web-app. For example, the default value makes the web-app accessible at "http://localhost:12122/jsoar" |
+| jsoar.legilimens.root | "/jsoar" | The "application root" of the web-app. For example, the default value makes the web-app accessible at "http://localhost:12122/jsoar/" |
 | jsoar.legilimens.port | 12122 | The default port that the web server listens on. |
 | jsoar.legilimens.trace.size | 256000 | The default size, in characters, of the in-memory trace buffer. The full trace is stored on disk, but the most recent agent output is stored in memory to improve performance. |
 | jsoar.legilimens.trace.deleteOnExit | true | If true, the on-disk version of the trace will be deleted when the JVM exits. |
