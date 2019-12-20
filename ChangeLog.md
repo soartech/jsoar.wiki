@@ -6,6 +6,7 @@ The theme of this release is support for newer Java versions, CSoar command comp
     - Version 0.10.0 should have been 2.0, because it added smem
     - Version 0.14.0 should have been 3.0, because it added epmem, WMA, CDPS, etc.
     - The new version should be 4.0 since it introduces major changes to the implementation of commands and significant additions to the debugger.
+- Java 8 is now the minimum required version.
 - Java 11 compatibility (only affects JSoar Debugger)
 - Ported nearly all commands to picocli (https://picocli.info/), which gives provides support for some new features (see help and autocomplete below)
 - Reworked commands to match new CSoar 9.6.0 structure
