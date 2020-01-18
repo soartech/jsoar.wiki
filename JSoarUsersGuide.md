@@ -33,16 +33,13 @@ JSoar's API is broken up into a number of classes and interfaces. Although this 
 
 # Project Setup
 
-Setting up a JSoar project depends a lot on your environment, build mechanism, and how you want JSoar to fit into your system. That said, a "vanilla" JSoar-based project can be created something like this:
+Setting up a JSoar project depends a lot on your environment, build mechanism, and how you want JSoar to fit into your system. We recommend using a dependency management system like Maven or Gradle; see the [README](https://github.com/soartech/jsoar/blob/maven/README.md) for more information.
 
-- Start up your favorite IDE
-- Create a new Java project
-- Add `jsoar-core-X.X.X.jar` and `jsoar-debugger-X.X.X.jar` to your project. It's typically best, to put the jars in a `lib` folder in your project and then add them rather than referring to an external copy of JSoar
-- Create a class with a `main` and create an agent as described below.
+If you want to directly include the dependencies yourself, you can get them from the [Releases](https://github.com/soartech/jsoar/releases). A typical project will include jsoar-core, jsoar-debugger, jsoar-tcl, and jsoar-soarunit. It's typically best, to put the jars in a `lib` folder in your project and then add them rather than referring to an external copy of JSoar
 
-Additionally, the JSoar distribution comes with "source" jars which include all of JSoar's source code. This is generally useful for both debugging and figuring out what methods do when the JavaDocs leave something to be desired.
+Regardless of your setup, create a class with a `main` and create an agent as described below.
 
-If you're not using an IDE, just add the jars above to your build and run classpath (with javac's -cp option) and compile away.
+Additionally, the JSoar distribution comes with "source" and "javadoc" jars. These are generally useful for both debugging and figuring out what methods do.
 
 # Constructing a Raw Agent
 
