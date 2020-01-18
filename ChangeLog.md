@@ -6,6 +6,7 @@ The theme of this release is support for newer Java versions, CSoar command comp
     - Version 0.10.0 should have been 2.0, because it added smem
     - Version 0.14.0 should have been 3.0, because it added epmem, WMA, CDPS, etc.
     - The new version should be 4.0 since it introduces major changes to the implementation of commands and significant additions to the debugger.
+- Release is now on Maven Central
 - Java 8 is now the minimum required version.
 - Java 11 compatibility (only affects JSoar Debugger)
 - Ported nearly all commands to picocli (https://picocli.info/), which gives provides support for some new features (see help and autocomplete below)
@@ -34,6 +35,7 @@ The theme of this release is support for newer Java versions, CSoar command comp
 - Updated the versions of many dependencies to avoid potential problems when using jsoar in projects that are using newer versions of the same dependencies (e.g., Google guava)
 - Fixed all warnings in code (as reported by default Eclipse settings)
 - Full javadocs and source jars are now built as part of the build process
+- Jsoar-build and jsoar-ruby have been removed from the build, although they are still in the repo for those who need them (and jsoar-ruby's zip file is part of the release on github).
 
 ### 0.14.9 (unreleased 11/17/2017)
 - Added `rand-int` and `rand-float` RHS functions. Should prefer these over existing `random-int` and `random-float` RHS functions, for CSoar compatibility
