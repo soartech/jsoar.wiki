@@ -1,4 +1,4 @@
-### 4.0 (not yet released)
+### 4.0 (1/17/2020)
 The theme of this release is support for newer Java versions, CSoar command compatibility, and many debugger enhancements, some of which should make it easier for new users to get into Soar.
 
 - The version number was updated to reflect the maturity of the code base. The version number is based on a review of the changelog:
