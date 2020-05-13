@@ -100,15 +100,15 @@ and the output commands are:
 
 ## JavaScript
 
-[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-js.soar) is the JavaScript example.
+[Here](https://github.com/soartech/jsoar/tree/maven/jsoar-demos/demos/scripting/waterjugs-js.soar) is the JavaScript example.
 
 ## Python
 
-[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-py.soar) is the Python example.
+[Here](https://github.com/soartech/jsoar/tree/maven/jsoar-demos/demos/scripting/waterjugs-py.soar) is the Python example.
 
 ## Ruby
 
-[Here](https://github.com/soartech/jsoar/blob/master/jsoar-demos/demos/scripting/waterjugs-rb.soar) is the Ruby example.
+[Here](https://github.com/soartech/jsoar/tree/maven/jsoar-demos/demos/scripting/waterjugs-rb.soar) is the Ruby example.
 
 **Don't forget that you can source these URLs directly in the JSoar debugger!**
 
@@ -117,7 +117,7 @@ The scripting API exposes a `soar` object, from which you can get an `agent`, wh
 
     script javascript { soar.agent.getRandom().nextDouble() }
 
-The full APIs are defined [here](https://github.com/soartech/jsoar/tree/master/jsoar-core/src/main/resources/org/jsoar/script).
+The full APIs are defined [here](https://github.com/soartech/jsoar/tree/maven/jsoar-core/src/main/resources/org/jsoar/script).
 
 # RHS Functions
 
