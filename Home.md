@@ -19,20 +19,17 @@ There are a few benefits to a pure-Java implementation of Soar:
 - [Frequently Anticipated Questions](https://github.com/soartech/jsoar/wiki/Faq)
 - [[JSoarUsersGuide]] - Start here if you want to use JSoar in a project
 - [[JSoarDevelopersGuide]] - Start here if you want to check out and compile the source code
-- [Javadoc](http://darevay.com/jsoar/current/docs/jsoar-core/api/) 
+- Javadoc - See links near the top of the [README](https://github.com/soartech/jsoar/blob/maven/README.md)
 
 ### Status
 
 **[[ChangeLog]]**
 
-The port of the base 9.0.1 kernel (i.e., the code in SoarSuite/Core/SoarKernel) is complete. See the links below for more details.
-
-- [[JSoarPerformance]]
-- [[JSoarDebugger]]
+JSoar most closely resembles CSoar 9.3. That said, there are some rarely used commands that were never ported, and some additional features that CSoar does not have (e.g., much more powerful I/O capabilities).
 
 ### System Requirements
 
-JSoar requires Java 1.6. It uses several features of Java 1.6 that are not available in earlier versions of Java. Please let me know (see contact info in right-hand panel) if you're interested in a supporting older versions of Java and I'll see what I can do. See also [[Java16FeaturesUsedByJSoar]] 
+JSoar requires Java 1.8.
 
 ### About the code
 
@@ -42,7 +39,7 @@ One convention followed during the port was to include a string like this in the
 
    rete.cpp:1011:find_goal_for_match_set_change_assertion
 
-Although the filename and line number aren't that interesting, the method name is important. Preserving the original names in the comments allows us to go back later and keep track of where code went when moved from C to Java.
+Although the filename and line number aren't that interesting (and are probably no longer accurate), the method name is important. Preserving the original names in the comments allows us to go back later and keep track of where code went when moved from C to Java.
 
 ### Links
 
