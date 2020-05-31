@@ -1,4 +1,21 @@
-### 4.0 (released 1/17/2020)
+### 4.0.2 (released 5/30/2020)
+
+* Fixed issues that prevented JSoar from working in a Java 11 application (the 4.0.0 release only allowed for running with a Java 11 JDK). JSoar should now fully work with Java 11 (or newer) applications.
+    * Fixed a split package
+    * Changed how resources are loaded through jTcl
+* Improved some debugger syntax highlighting regular expressions
+* Fixed a debugger issue where it was using a persistent writer instead of a normal writer, which caused some double-printing.
+* Vastly improved the performance of rete loading/saving by using buffered streams. Also
+* Updated to picocli 4.1.4, which required reworking some of the command infrastructure.
+* Updates to several commands to improve performance (probably not noticeable in practice).
+* Removed logback dependency, as libraries shouldn't specify the logging implementation.
+* Other internal cleanup
+
+
+### 4.0.1 (not released)
+An improperly built release, pulled before it made it on maven central.
+
+### 4.0.0 (released 1/17/2020)
 The theme of this release is support for newer Java versions, CSoar command compatibility, and many debugger enhancements, some of which should make it easier for new users to get into Soar.
 
 - The version number was updated to reflect the maturity of the code base. The version number is based on a review of the changelog:
