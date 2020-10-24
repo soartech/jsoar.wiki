@@ -1,3 +1,14 @@
+### 4.0.2 (unreleased)
+
+* Fixed threading issue with stop command view in debugger
+* Updated default debugger layout to include the stop command view
+* Fixed some minor trace whitespace issues
+* Fixed lots of minor javadoc issues
+* Fixed the interpreter APIs' load/save rete methods
+* Ensured more error message output actually made it to the trace
+* Updated javascript support to use the GraalVM js engine, as Nashorn has been removed from the jvm as of JDK 14
+* Several other minor fixes and dependency updates
+
 ### 4.0.2 (released 5/30/2020)
 
 * Fixed issues that prevented JSoar from working in a Java 11 application (the 4.0.0 release only allowed for running with a Java 11 JDK). JSoar should now fully work with Java 11 (or newer) applications.
