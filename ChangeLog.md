@@ -1,4 +1,4 @@
-### 4.0.2 (unreleased)
+### 4.0.3 (released 10/24/2020)
 
 * Fixed threading issue with stop command view in debugger
 * Updated default debugger layout to include the stop command view
