@@ -1,3 +1,18 @@
+### 4.1.0 (released 4/27/2021)
+
+* Completed migration of commands to picocli
+* Added java 11 module names to manifests so it isn't derived from the file names
+* Fixed numerous threading issues in jsoar-debugger -- interactions with Soar need to happen on the Soar thread!
+* Fixed debugger issue where if productions were added programmatically the production panel's production counts didn't update
+* Fixed handling of `InterruptedException` in several places, so ThreadedAgents shutdown correctly in various cases.
+* Resurrected jsoar-performance-testing project; it works again
+* Added new project jsoar-repl, a REPL for jsoar
+* Fixed issue where command results were not always flushed to the printer
+* Added `loadRete` method to `SoarCommands` helper class
+* Added additional thread-safe methods to `ThreadedAgent` to support loading productions, a rete, and passing a `Runnable` for execution on the Soar thread (to make it possible to use lambdas)
+* Added new RHS function `set-count <id> <attr>` which returns the number of WMEs with the specified identifier and attribute
+* Removed transparency from a few places in the debugger since not all environments support it
+
 ### 4.0.3 (released 10/24/2020)
 
 * Fixed threading issue with stop command view in debugger
