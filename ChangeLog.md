@@ -1,4 +1,4 @@
-### 4.1.1 (4/14/2022)
+### 4.1.1 (released 4/14/2022)
 
 * Added methods to `DebuggerProvider` to support programmatically getting and closing a jsoar debugger.
 * Automatically close an agent's jsoar debugger when the agent is detached (e.g., the agent is programmatically destroyed).
