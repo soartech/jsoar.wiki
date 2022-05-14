@@ -1,11 +1,11 @@
-### 4.1.1 (unreleased)
+### 4.1.1 (4/14/2022)
 
 * Added methods to `DebuggerProvider` to support programmatically getting and closing a jsoar debugger.
 * Automatically close an agent's jsoar debugger when the agent is detached (e.g., the agent is programmatically destroyed).
 * Improved efficiency of deleting a Tcl agent that has a lot of Tcl objects (e.g., one using incr tcl).
 * `print @` now works like it does in CSoar.
 * Improved the autocomplete and auto help behavior in the jsoar debugger based on feedback. These can now be disabled under the View menu.
-* Added configs for graalvm native image. This is the recommended way to run jsoar on Android. The old Android branch is very outdated and will likely never be revived.
+* Added configs for graalvm native image. This is the recommended way to run jsoar on Android (via gluon's graalvm Android support). The old Android branch is very outdated and will likely never be revived.
 * Updated dependencies.
 * Various bug fixes.
 
