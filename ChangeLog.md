@@ -1,3 +1,10 @@
+### 4.1.2 (released 7/21/2022)
+
+* Updated a dependency that was preventing javadoc from working on projects that included jsoar as a dependency
+* Updated spring-core dependency to resolve security vulnerability
+* Fixed security vulnerabilities and bugs identified by SonarQube
+* Reduced code duplication between episodic and semantic memory (no functionality changes)
+
 ### 4.1.1 (released 4/14/2022)
 
 * Added methods to `DebuggerProvider` to support programmatically getting and closing a jsoar debugger.
