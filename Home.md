@@ -29,7 +29,7 @@ JSoar most closely resembles CSoar 9.3. That said, there are some rarely used co
 
 ### System Requirements
 
-JSoar requires Java 1.8.
+JSoar requires Java 8+ (Java 11 and later also supported).
 
 ### About the code
 
