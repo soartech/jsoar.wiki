@@ -1,3 +1,9 @@
+### 4.1.3 (released 12/1/2022)
+
+* Updated numerous dependencies, some of which had vulnerabilities
+* Improved implementation of the `qmemory` command
+* Fixed an issue where command parameters from previous execution would not be cleared when autocomplete was used (affects command execution in the jsoar debugger). This would sometimes lead to strange results when executing commands.
+
 ### 4.1.2 (released 7/21/2022)
 
 * Updated a dependency that was preventing javadoc from working on projects that included jsoar as a dependency
