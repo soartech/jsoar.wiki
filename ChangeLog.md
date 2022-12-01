@@ -1,6 +1,6 @@
 ### 4.1.3 (released 12/1/2022)
 
-* Updated numerous dependencies, some of which had vulnerabilities
+* Updated numerous dependencies, some of which had vulnerabilities. As part of this, updated how dependency versions are managed so it's easier to ensure that all subprojects are using the same versions of dependencies.
 * Improved implementation of the `qmemory` command
 * Fixed an issue where command parameters from previous execution would not be cleared when autocomplete was used (affects command execution in the jsoar debugger). This would sometimes lead to strange results when executing commands.
 
