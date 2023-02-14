@@ -30,6 +30,6 @@ java.lang.IllegalStateException: Could not locate an implementation of Execution
 
 Prior to JSoar 5, JSoar used `META-INF/services` files to specify implementations of various parts of JSoar (e.g., an execution time source, the interpreter, etc.). These are now specified in JSoar's `module-info.java` files -- there are no `META-INF/services` files. But if your project is not modularized, it won't know about these definitions.
 
-As a workaround, you can add the `META-INF/services` files from the older versions of JSoar directly into your project. If you're using the standard maven/gradle layout, then they would go in `src/main/resources/META-INF/services` and unzip these files into it: [services.zip](https://github.com/soartech/jsoar/files/10736889/services.zip). Note this will work for both normal execution and tests.
+As a workaround, you can add the `META-INF/services` files from the older versions of JSoar directly into your project. If you're using the standard maven/gradle layout, then they would go in `src/main/resources/META-INF/services`; unzip these files into it: [services.zip](https://github.com/soartech/jsoar/files/10736889/services.zip). Note this will work for both normal execution and tests.
 
 If your project has lots of subprojects that depend on each other, it shouldn't be necessary to add these services files everywhere -- if there is some common dependency that brings in jsoar, and everything else gets it from there, it should be sufficient to add the files to that project.
