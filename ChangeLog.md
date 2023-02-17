@@ -1,3 +1,22 @@
+### 5.0.0 (unreleased)
+
+This is a major "behind the scenes" update with a breaking change: JSoar now requires Java 11+ and uses the Java module system.
+
+Depending on your project, you may need to make changes to use JSoar 5+. See some guidance here: [Updating-to-JSoar-5](https://github.com/soartech/jsoar/wiki/Updating-to-JSoar-5).
+
+Other changes include:
+* Ported CSoar's `capitalize-symbol` RHS function.
+* Updated dependencies, including some that now require Java 11+.
+* Removed deprecated methods and usages.
+* An SBOM is now generated for each project.
+* Updated to pure JUnit 5 (previously was using JUnit 5 with the JUnit 4 legacy support).
+* Lots of formatting fixes (tabs -> spaces and other inconsistencies). As part of this, updated the eclipse formatter settings and introduced eclipse cleanup settings. Checkstyle is now used to enforce a few things.
+* Fixed lots of issues identified by sonarqube, ranging from style to actual bugs and minor performance issues. As part of this, a lot of the code was modernized to use features that came out since the original release, which was in Java 5. E.g., try-with-resources is used much more extensively, the diamond operator is used where it makes sense, etc.
+* Removed unmaintained jsoar-ruby and jsoar-soar2soar projects, as well as the incomplete JUnit 4 runner for SoarUnit.
+* Updated rete saving and loading to not include properties (i.e., to make it like CSoar). If you need certain settings, you should set them in a .soar file that also loads the rete.
+* Fixed jsoar-debugger bug related to autocompleting aliases that point to subcommands.
+* Fixed many small bugs, warnings, and performance issues.
+
 ### 4.1.3 (released 12/1/2022)
 
 * Updated numerous dependencies, some of which had vulnerabilities. As part of this, updated how dependency versions are managed so it's easier to ensure that all subprojects are using the same versions of dependencies.
