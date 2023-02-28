@@ -1,4 +1,4 @@
-### 5.0.0 (unreleased)
+### 5.0.0 (released 2/28/2023)
 
 This is a major "behind the scenes" update with a breaking change: JSoar now requires Java 11+ and uses the Java module system.
 
