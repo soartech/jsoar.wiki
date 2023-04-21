@@ -6,7 +6,7 @@ The instructions here are only if you're interested in checking out JSoar and bu
 
 JSoar has the following software requirements:
 
-- Java 1.8 or newer
+- Java 11 or newer
 - Maven 3.x or newer
 
 # Coding Conventions
@@ -33,7 +33,25 @@ JSoar is a maven project, so you should import it as a maven project into your I
 
 There are already Eclipse launch configurations set up in the tools/launches folder. If you're not using Eclipse, you should examine these files to see how to set things up in your IDE.
 
-JSoar uses JUnit 4. Please run these tests so you know you haven't broken anything. New unit tests go in the src/test/java folder of the appropriate sub-project.
+JSoar uses JUnit 5. Please run these tests so you know you haven't broken anything. New unit tests go in the src/test/java folder of the appropriate sub-project.
+
+# Building with maven from the command line
+
+From the root directory of your jsoar repo, simply run `mvn package` or `mvn install` depending on what you're trying to do. The resulting binaries will end up in the various `target` directories, and if you did an install, in your `.m2` cache. These jars are intended to be used as dependencies, like what you would get from maven central
+
+## Building standalone (i.e., "uber" or "shaded") jars
+
+Some of jsoar's projects, such as jsoar-debugger, jsoar-soarunit, etc. can also be run as standalone applications, but these jars are not built by default. You need to enable the "uber" maven profile. For example, to build the jsoar-debugger standlone jar, do this:
+
+```
+mvn -pl jsoar-debugger -P uber package -Dmaven.test.skip=true -Dmaven.javadoc.skip=true -Dmaven.source.skip=true
+```
+
+(I'm skipping the tests, javadoc, and source jar generation because they are unnecessary and it makes the build go much faster.)
+
+The resulting jar will be at `jsoar\jsoar-debugger\target\jsoar-debugger-<version>-uber.jar
+
+You can run this from the command line from within the target directory with `java -jar jsoar-debugger-<version>-uber.jar` or by double-clicking the jar if your OS is setup to support that.
 
 # Building a release
 
