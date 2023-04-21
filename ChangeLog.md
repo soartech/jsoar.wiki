@@ -1,3 +1,11 @@
+### 5.0.1 (released 4/21/2023)
+
+This is a minor bugfix/maintenance release:
+
+* Fixed uber jar builds so they work again. As part of this, the `META-INF/services` files were added back into jsoar-core. This should make it even easier for other projects to update to JSoar 5.
+* Fixed a few code smells identified by sonarqube lint and other minor code cleanup.
+* Updated dependencies.
+
 ### 5.0.0 (released 2/28/2023)
 
 This is a major "behind the scenes" update with a breaking change: JSoar now requires Java 11+ and uses the Java module system.
