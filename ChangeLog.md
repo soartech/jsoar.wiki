@@ -2,7 +2,8 @@
 
 This is a minor bugfix/maintenance release:
 
-* Fixed uber jar builds so they work again. As part of this, the `META-INF/services` files were added back into jsoar-core. This should make it even easier for other projects to update to JSoar 5.
+* Fixed standalone ("uber") jar builds so they work again. As part of this, the `META-INF/services` files were added back into jsoar-core. This should make it even easier for other projects to update to JSoar 5.
+    * The [JSoarDevelopersGuide](https://github.com/soartech/jsoar/wiki/JSoarDevelopersGuide) has been updated with instructions on how to build with maven, including how to build standalone jars.
 * Fixed a few code smells identified by sonarqube lint and other minor code cleanup.
 * Updated dependencies.
 
