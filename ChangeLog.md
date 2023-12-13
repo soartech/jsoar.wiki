@@ -2,6 +2,7 @@
 
 * Added `size` and `trim` RHS functions (thank you [rezamini](https://github.com/rezamini)!)
 * Various updates for Android compatibility. See [[Android-Support]].
+* Some minor code cleanup recommended by sonarqube.
 * Updated dependencies.
 
 ### 5.0.1 (released 4/21/2023)
