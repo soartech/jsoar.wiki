@@ -1,6 +1,6 @@
 **JSoar** is a pure Java implementation of [Soar](https://soar.eecs.umich.edu). Soar is a general cognitive architecture for developing systems that exhibit intelligent behavior.
 
-_Note that JSoar is an implementation of Soar. To use it effectively, you'll still need to be able to program Soar. The [Soar home page](https://soar.eecs.umich.edu) has a number of useful resources for learning Soar.
+_Note that JSoar is an implementation of Soar. To use it effectively, you'll still need to be able to program Soar. The [Soar home page](https://soar.eecs.umich.edu) has a number of useful resources for learning Soar._
 
 There are a few benefits to a pure-Java implementation of Soar:
 
