@@ -1,3 +1,5 @@
+# this page is outdated
+
 # Overview
 
 Currently, Waterjugs, Towers of Hanoi, Eight Puzzle, Blocks World, and Arithmetic examples from the 9.0.0 distribution all succeed in JSoar. That is to say, the full kernel of Soar 9.0.0 is implemented and functioning well. I'm working on a port of the SML layer to allow jsoar to be a drop-in replacement for csoar in any existing Java-based Soar projects.

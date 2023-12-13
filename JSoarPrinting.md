@@ -56,7 +56,7 @@ to go to the new writer until it is popped:
 
 The agent [Trace](https://github.com/soartech/jsoar/blob/master/jsoar-core/src/main/java/org/jsoar/kernel/tracing/Trace.java) is a facade around the
 `Printer` which implements the trace output control settings associated
-with the [watch](http://code.google.com/p/soar/wiki/CommandLineInterface#watch) command. The trace defines a number of output categories which can be controller with the `Trace.setEnabled()` method. 
+with the `watch` command. The trace defines a number of output categories which can be controller with the `Trace.setEnabled()` method. 
 
 `Trace` has the same `print` methods as `Printer`, exception that they take an additional `Category` parameter used for filtering:
 

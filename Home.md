@@ -1,18 +1,14 @@
-**JSoar** is a pure Java implementation of [Soar](http://sitemaker.umich.edu/soar/home). Soar is a general cognitive architecture for developing systems that exhibit intelligent behavior.
+**JSoar** is a pure Java implementation of [Soar](https://soar.eecs.umich.edu). Soar is a general cognitive architecture for developing systems that exhibit intelligent behavior.
 
-_Note that JSoar is an implementation of Soar. To use it effectively, you'll still need to be able to program Soar. The [Soar home page](http://sitemaker.umich.edu/soar/home) has a number of useful resources for learning Soar, in particular the [Soar tutorial](http://sitemaker.umich.edu/soar/getting_started). Soar Soar Soar._
+_Note that JSoar is an implementation of Soar. To use it effectively, you'll still need to be able to program Soar. The [Soar home page](https://soar.eecs.umich.edu) has a number of useful resources for learning Soar.
 
 There are a few benefits to a pure-Java implementation of Soar:
 
 - Idiomatic Java API in contrast to CSoar's SWIG-generated bindings.
 - "Free" multi-language support (JRuby, Jython, Rhino (JavaScript), Groovy, Scala, Clojure, etc)
 - A codebase and tools more friendly to rapid research prototyping
-- No native libraries to deal with
-- Cleaner integration with "enterprisey" systems 
-
-[**Here**](http://darevay.com/jsoar/) is Soar running in a Java applet.
-
-[**Here is a screenshot**](https://code.google.com/p/jsoar/wiki/JSoarDebugger) of the debugger in action.
+- Native libraries are optional and embedded in jar -- no special setup required
+- Cleaner integration with "enterprisey" systems
 
 ### Documentation
 
@@ -29,7 +25,7 @@ JSoar most closely resembles CSoar 9.3. That said, there are some rarely used co
 
 ### System Requirements
 
-JSoar requires Java 8+ (Java 11 and later also supported).
+JSoar requires Java 11+.
 
 ### About the code
 
@@ -45,7 +41,3 @@ Although the filename and line number aren't that interesting (and are probably 
 
 - [Soar Home Page](https://soar.eecs.umich.edu/)
 - [Soar Technical Documentation ](https://soar.eecs.umich.edu/articles/articles/technical-documentation)
-
-### Related Work
-
-- [Automated Support for Porting](https://github.com/soartech/jsoar/wiki/Auto-conversion-investigation)

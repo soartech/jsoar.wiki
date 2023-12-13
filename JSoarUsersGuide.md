@@ -119,7 +119,7 @@ The source command keeps track of the "current working directory", even with URL
 
 *Note:* that when using `ThreadedAgent` all interpreter commands should be executed on the agent's thread since they normally manipulate agent state. 
 
-Currently, JSoar includes at least partial implementations of most of the built-in [Soar commands](https://code.google.com/p/soar/wiki/CommandIndex).
+Currently, JSoar includes at least partial implementations of most of the built-in Soar commands.
 
 # Agent Properties
 
