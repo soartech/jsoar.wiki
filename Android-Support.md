@@ -1,6 +1,14 @@
-There is a working [Android branch](https://github.com/soartech/jsoar/tree/Android).
+# Current support
+JSoar will work on Android (tested with API 29) with the following caveats:
+* Only the default interpreter has been tested.
+* Only loading rete files has been tested.
+* Very limited usage of RHS functions and commands have been tested.
+* Have not tested advanced features such as learning or anything that uses a database.
 
-JSoar Android lead: [Bryan DeGrendal](https://github.com/sirnuke)
+The untested features may work -- in many cases there's no obvious reason they wouldn't work. Let us know if you try and what your results are.
+
+# Old support
+There is an old [Android branch](https://github.com/soartech/jsoar/tree/Android) that attempts to provide more complete support, such as loading Soar normal Soar files. It has not been updated in a long time and there are no plans to maintain it, so I wouldn't recommend it.
 
 Changes from the maven branch:
 * File handling needed to be changed so the source/pushd/popd commands would work properly with relative directories and files.
