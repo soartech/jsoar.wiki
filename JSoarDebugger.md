@@ -31,14 +31,14 @@ The production view shows a list of all production rules currently loaded in the
 
 [[/debugger/productions-view.png]]
 
-## Goal Stack View
+## State Stack View
 
 The goal stack view shows the current goal stack including currently selected operators if any.
 
 - Clicking on a state or operator makes it the current selection.
 - Double-clikcing a state or operator will print it out.
 
-[[/debugger/goal-stack-view.png]]
+[[/debugger/state-stack-view.png]]
 
 ## Match Set View
 
