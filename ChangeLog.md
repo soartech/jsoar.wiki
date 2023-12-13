@@ -1,3 +1,9 @@
+### 5.0.2 (unreleased)
+
+* Added `size` and `trim` RHS functions (thank you [rezamini](https://github.com/rezamini)!)
+* Various updates for Android compatibility. See [[Android-Support]].
+* Updated dependencies.
+
 ### 5.0.1 (released 4/21/2023)
 
 This is a minor bugfix/maintenance release:
