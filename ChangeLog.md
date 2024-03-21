@@ -1,3 +1,9 @@
+### 5.1.1 (released 3/21/2024)
+
+* Fixed debugger token parsing so clicking on WMEs in the trace should work in cases where an attribute or value has a space in it (e.g., the support panel properly updates).
+* Dependency updates. In particular, no longer relying on spring-jcl and jcl-over-slf4j, as commons-logging 1.3 natively supports slf4j now.
+* Minor code cleanup.
+
 ### 5.1.0 (released 12/13/2023)
 
 * Added `size` and `trim` RHS functions (thank you [rezamini](https://github.com/rezamini)!)
